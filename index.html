@@ -833,14 +833,14 @@ VIEWS.painel = () => `
 </div>
 <div class="vidros"><span></span><span></span><span></span></div>
 
+${cartaoHub()}
+
 <div class="tiles">
   <div class="tile"><span class="k">Prémios a atribuir</span><span class="v">${eur(T.premios)}</span><span class="s">Top 3 das equipas que cumprem</span></div>
   <div class="tile"><span class="k">Colaboradores a pontuar</span><span class="v">${T.pontuam}</span><span class="s">em ${T.pessoas_lista} na lista</span></div>
   <div class="tile"><span class="k">Equipas que superaram 2025</span><span class="v ${T.equipas_atingiu ? 'ok' : 'bad'}">${T.equipas_atingiu} / ${T.equipas}</span><span class="s">condição de prémio</span></div>
   <div class="tile"><span class="k">Desvio global de vendas</span><span class="v ${T.desvio_pct >= 0 ? 'ok' : 'bad'}">${pctS(T.desvio_pct)}</span><span class="s">face ao mesmo período de 2025</span></div>
 </div>
-
-${cartaoHub()}
 
 <div class="sec">
   <div class="sec-h"><h2>Five Challenge</h2><span class="hint">resultados, equipas, vendas e prémios</span></div>
@@ -2404,7 +2404,7 @@ const imgCurso = (c, n) => c.dir + String(n).padStart(2, '0') + '.webp';
 
 const cartoesHub = () => `
   <div class="panel hubcard destaque">
-    <img src="${CURSOS.five.dir}capa.webp" alt="We are FIVE" data-go="five">
+    <img src="${CURSOS.five.dir}capa2.webp" alt="We are FIVE" data-go="five">
     <div><span class="selo">Em destaque · prepara os Kahoot</span><h3>FIVE · Sales Experience Model</h3>
       <p>First Class G11. O nosso modelo comercial: Welcome, Engage &amp; Discover, Show, Trade, Close.</p>
       <div class="ctrls"><button class="chip" data-go="five">Abrir o módulo FIVE</button></div></div>
