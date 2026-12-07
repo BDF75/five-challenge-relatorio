@@ -430,6 +430,13 @@ a.chip{text-decoration:none;display:inline-block}
 .area.tk .e{color:#8FE0DC}
 .area h2{margin:6px 0 0;font-size:clamp(26px,4.5vw,38px);line-height:1.05;font-weight:800;color:#fff}
 .area p{margin:0;font-size:13px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;color:#E6E9F0}
+.g11tz{margin:30px 0 0;padding:30px 20px 18px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(180deg,#0B1020 0%,#05070E 100%)}
+.g11n{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#E8C27E}
+.g11n i{width:8px;height:8px;border-radius:50%;background:#E8C27E;animation:g11p 2.8s ease-out infinite}
+@keyframes g11p{0%{box-shadow:0 0 0 0 rgba(232,194,126,.7)}70%,100%{box-shadow:0 0 0 14px rgba(232,194,126,0)}}
+@media (prefers-reduced-motion:reduce){.g11n i{animation:none}}
+.g11tz p{margin:12px 0 16px;font-size:clamp(18px,3vw,24px);font-weight:300;font-style:italic;color:#E6E9F0}
+.g11tz small{display:block;font-size:10.5px;color:#6F7891}
 .hubhero{margin:0 0 14px;padding:34px 28px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#24406F 0%,#101F3F 55%,#0A142B 100%)}
 .hubhero .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
 .hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
@@ -785,11 +792,10 @@ const cartaoKeycards = (nota) => `<div class="kc">
   <div class="pe">Abre no browser, numa janela nova. O SharePoint pode pedir a conta Gateleven; o Google Drive abre a toda a gente com a ligação.</div>
 </div>`;
 
-const cartaoTeaser = () => `<div class="teaser">
-  <span class="sel">Coming soon</span>
-  <span class="tx"><b>G11 Connected</b> — a plataforma onde isto vai viver: Academia Gateleven e keycards, TekScore e Learning Intelligence,
-  o Five Challenge e o portal do colaborador, num só sítio, no telemóvel e no computador.
-  Este relatório é uma pré-visualização de conceito e não representa um lançamento oficial.</span>
+const cartaoTeaser = () => `<div class="g11tz">
+  <div class="g11n"><i></i>G11 Connected</div>
+  <p lang="en">This is just the first connection.</p>
+  <small>Pré-visualização de conceito · não representa um lançamento oficial</small>
 </div>`;
 
 const app = (go, cor, ic, lab, sub) => !podeVer(go.split('-')[0] === 'tek' ? 'tek' : go) ? '' :
