@@ -437,6 +437,8 @@ a.chip{text-decoration:none;display:inline-block}
 @media (prefers-reduced-motion:reduce){.g11n i{animation:none}}
 .g11tz p{margin:12px 0 16px;font-size:clamp(18px,3vw,24px);font-weight:300;font-style:italic;color:#E6E9F0}
 .g11tz small{display:block;font-size:10.5px;color:#6F7891}
+tr.tarja td{padding:8px 6px;text-align:center}
+tr.tarja span{display:block;padding:11px 12px;border-radius:10px;background:#3A4357;color:#E6E9F0;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .hubhero{margin:0 0 14px;padding:34px 28px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#24406F 0%,#101F3F 55%,#0A142B 100%)}
 .hubhero .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
 .hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
@@ -550,6 +552,50 @@ async function entrar(palavra) {
   return null;
 }
 
+/* Registos com informação reservada: saem das listas e contas; na equipa fica só uma tarja (sem nome nem valores, em qualquer perfil. */
+const RESERVADOS = ['967'];
+let TARJAS = [];
+function reservar() {
+  TARJAS = [];
+  const TAB = {'TIER 1': [750, 350, 150], 'TIER 2': [500, 250, 150]};
+  const T0 = D.meta.totais;
+  RESERVADOS.forEach(cod => {
+    const p = D.pessoas.find(x => String(x.cod) === cod);
+    const tk = D.tekscore.find(x => String(x.cod) === cod);
+    const q = p || tk;
+    if (!q) return;
+    TARJAS.push({cod, equipa: q.equipa, comp: !!p, tek: !!tk});
+    D.tekscore = D.tekscore.filter(x => String(x.cod) !== cod);
+    if (!p) return;
+    D.pessoas = D.pessoas.filter(x => String(x.cod) !== cod);
+    const e = D.equipas.find(x => x.id === p.equipa);
+    const G = D.pessoas.filter(x => x.equipa === p.equipa);
+    let antes = p.premio || 0, depois = 0;
+    G.forEach(x => {
+      antes += x.premio || 0;
+      Object.keys(x.pos || {}).forEach(k => { if (x.pos[k] > p.pos[k]) x.pos[k]--; });
+      if (x.posicao > p.posicao) x.posicao--;
+      x.premio = e.atingiu ? (TAB[e.tier][x.posicao - 1] || 0) : 0;
+      depois += x.premio;
+    });
+    e.pontuam--;
+    if (e.base) {
+      e.base--;
+      if (p.objetivo === 'Sim') e.com_c1--;
+      e.pct_c1 = e.base ? e.com_c1 / e.base * 100 : 0;
+    }
+    e.premios = depois;
+    T0.pontuam--;
+    T0.premios -= antes - depois;
+  });
+  const euros = String(T0.premios).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+  if (TARJAS.length) FAQ.forEach(f => {
+    f.r = f.r.replace('Pontuaram 57 colaboradores', 'Pontuaram ' + T0.pontuam + ' colaboradores').replace('com 4.150 € em prémios', 'com ' + euros + ' em prémios');
+  });
+}
+const tarjas = (equipa, colunas, tipo) => TARJAS.filter(t => t.equipa === equipa && t[tipo]).map(t =>
+  `<tr class="tarja"><td colspan="${colunas}"><span>Informação não disponível</span></td></tr>`).join('');
+
 function aplicar(perfil, blocos) {
   D = blocos.base;
   PERFIL = perfil;
@@ -569,6 +615,7 @@ function aplicar(perfil, blocos) {
     D.supervisores.forEach(s => { if (g.supervisores[s.cod]) Object.assign(s, g.supervisores[s.cod]); });
     D.tekscore.forEach(t => { if (g.pessoas[t.cod]) t.nome = g.pessoas[t.cod].nome; });
   }
+  reservar();
 }
 
 function ecraEntrada() {
@@ -1112,7 +1159,7 @@ VIEWS.equipa = (id) => {
     <th class="l">Colaborador</th>
     ${KPI.map(K => `<th>${K.lab}<span class="w">${K.peso}%</span></th>`).join('')}
     <th>SalesScore<span class="w n">100%</span></th><th>Posição</th><th>Prémio</th>
-  </tr></thead><tbody>${linhas}</tbody></table></div>
+  </tr></thead><tbody>${linhas}${tarjas(e.id, 8, 'comp')}</tbody></table></div>
   <div class="note">Em cada célula: o valor atingido no trimestre e, por baixo, a <b>posição na equipa nesse indicador</b> e os <b>pontos de 0 a 100</b>
   (o melhor valor da equipa vale 100 e o mais baixo vale 0).<br>
   SalesScore = UPT × 20% + TM × 20% + %CTZ × 40% + TekScore × 20%. ${notaTier} ${notaCond}${notaPeq}</div>
@@ -1779,7 +1826,7 @@ VIEWS.quadro = (id) => {
     <th class="l">Colaborador</th>
     ${KPI.map(K => `<th>${K.lab}<span class="w">${K.peso}%</span></th>`).join('')}
     <th>SalesScore<span class="w n">100%</span></th><th>Posição</th><th>Prémio</th>
-  </tr></thead><tbody>${linhas}</tbody></table></div>
+  </tr></thead><tbody>${linhas}${tarjas(e.id, 8, 'comp')}</tbody></table></div>
   <div class="note">Em cada célula: valor atingido no trimestre e, por baixo, a posição na equipa nesse indicador e os pontos de 0 a 100
   (o melhor valor da equipa vale 100 e o mais baixo vale 0).<br>
   SalesScore = UPT × 20% + TM × 20% + %CTZ × 40% + TekScore × 20%. ${notaTier} ${notaCond}${notaPeq}</div>
@@ -1840,7 +1887,7 @@ VIEWS['tek-equipa'] = (id) => {
     <td class="l muted">${esc(p.funcao || '—')}</td>
     ${TESTES.map(t => `<td class="${p[t.k] >= APROV ? '' : 'muted'}">${p[t.k] == null ? '—' : pct(p[t.k] * 100, 0)}</td>`).join('')}
     <td><b>${pct(p.media * 100, 1)}</b></td>
-    <td class="${p.evol > 0 ? 'pr has' : 'muted'}">${evolTxt(p.evol)}</td></tr>`).join('')}
+    <td class="${p.evol > 0 ? 'pr has' : 'muted'}">${evolTxt(p.evol)}</td></tr>`).join('')}${tarjas(e.id, 7, 'tek')}
   </tbody></table></div>
   ${subiram.length ? `<div class="insight g"><span class="t">Para reconhecer</span>
     ${subiram.sort((a, b) => b.evol - a.evol).map(p => `${tkNome(p)} (${evolTxt(p.evol)})`).join(' · ')}
@@ -1905,6 +1952,9 @@ VIEWS.pessoa = (cod) => {
 <p class="eyebrow">Five Challenge</p><h1>Sem acesso</h1>
 <div class="panel"><p class="lede">Esta ficha não está disponível neste acesso. Se tiver dúvidas sobre o desempenho da sua equipa, fale com o seu Supervisor.</p></div>
 `;
+  }
+  if (!p0 && TARJAS.some(t => t.cod === String(cod))) {
+    return `<p class="eyebrow">Five Challenge</p><h1>Informação não disponível</h1>`;
   }
   const p = p0 || D.pessoas[0];
   const e = eqById(p.equipa);
