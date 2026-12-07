@@ -423,9 +423,13 @@ a.chip{text-decoration:none;display:inline-block}
 .hubcard p{margin:0 0 12px}
 .hubcard.destaque{border:2px solid #D9A866}
 .hubcard.destaque>img{width:460px;aspect-ratio:960/511}
-.faixa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:10px 16px;border-radius:14px;background:#14264F;color:#fff}
-.faixa b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#E8C27E}
-.faixa span{font-size:14px}
+.area{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:0 0 14px;padding:22px 28px;border-radius:20px;color:#fff}
+.area.fc{background:linear-gradient(115deg,#17140E 0%,#2E2515 60%,#5A4620 100%)}
+.area.tk{background:linear-gradient(115deg,#06262B 0%,#0C434A 60%,#13707A 100%)}
+.area .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
+.area.tk .e{color:#8FE0DC}
+.area h2{margin:6px 0 0;font-size:clamp(26px,4.5vw,38px);line-height:1.05;font-weight:800;color:#fff}
+.area p{margin:0;font-size:13px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;color:#E6E9F0}
 .hubhero{margin:0 0 14px;padding:34px 28px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#24406F 0%,#101F3F 55%,#0A142B 100%)}
 .hubhero .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
 .hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
@@ -841,7 +845,7 @@ VIEWS.painel = () => `
 </div>
 <div class="vidros"><span></span><span></span><span></span></div>
 
-<div class="faixa"><b>1.ª edição</b><span>Resultados do Five Challenge · 3.º trimestre 2026</span></div>
+<div class="area fc"><div><span class="e">1.ª edição · 3.º trimestre 2026</span><h2>Five Challenge</h2></div><p lang="en">Beyond Performance</p></div>
 <div class="tiles">
   <div class="tile"><span class="k">Prémios a atribuir</span><span class="v">${eur(T.premios)}</span><span class="s">Top 3 das equipas que cumprem</span></div>
   <div class="tile"><span class="k">Colaboradores a pontuar</span><span class="v">${T.pontuam}</span><span class="s">em ${T.pessoas_lista} na lista</span></div>
@@ -849,10 +853,7 @@ VIEWS.painel = () => `
   <div class="tile"><span class="k">Desvio global de vendas</span><span class="v ${T.desvio_pct >= 0 ? 'ok' : 'bad'}">${pctS(T.desvio_pct)}</span><span class="s">face ao mesmo período de 2025</span></div>
 </div>
 
-${cartaoHub()}
-
 <div class="sec">
-  <div class="sec-h"><h2>Five Challenge</h2><span class="hint">1.ª edição · resultados, equipas, vendas e prémios</span></div>
   <div class="panel"><div class="apps">
     ${app('global', 'i-blue', 'globo', 'Resultados globais')}
     ${app('salesscore', 'i-pink', 'medalha', 'SalesScore', `${T.equipas} equipas`)}
@@ -867,8 +868,10 @@ ${cartaoHub()}
   </div></div>
 </div>
 
+${cartaoHub()}
+
 ${podeVer('tek') || podeVer('learning') || podeVer('keycards') ? `<div class="sec">
-  <div class="sec-h"><h2>TekScore</h2><span class="hint">avaliação de conhecimento · relatório Visão Administrador</span></div>
+  <div class="area tk"><div><span class="e">Avaliação de conhecimento</span><h2>TekScore</h2></div><p lang="en">Knowledge in Motion</p></div>
   <div class="panel"><div class="apps">
     ${app('tek', 'i-blue', 'livro', 'Visão global')}
     ${app('tek-testes', 'i-teal', 'teste', 'Por teste', 'T1 · T2 · T3')}
