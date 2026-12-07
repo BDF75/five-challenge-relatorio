@@ -422,7 +422,15 @@ a.chip{text-decoration:none;display:inline-block}
 .hubcard h3{margin:0 0 6px;font-size:20px}
 .hubcard p{margin:0 0 12px}
 .hubcard.destaque{border:2px solid #D9A866}
-.hubcard.destaque>img{width:460px}
+.hubcard.destaque>img{width:460px;aspect-ratio:960/511}
+.faixa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:10px 16px;border-radius:14px;background:#14264F;color:#fff}
+.faixa b{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#E8C27E}
+.faixa span{font-size:14px}
+.hubhero{margin:0 0 14px;padding:34px 28px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#24406F 0%,#101F3F 55%,#0A142B 100%)}
+.hubhero .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
+.hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
+.hubhero h2 em{font-style:normal;color:#E8C27E}
+.hubhero p{margin:14px 0 0;font-size:15px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;color:#D6DDEC}
 .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#F1E6D3;color:#8A5A1E;margin-bottom:8px}
 .temas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tema{background:var(--card,#fff);border:1px solid rgba(20,38,79,.12);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -833,8 +841,7 @@ VIEWS.painel = () => `
 </div>
 <div class="vidros"><span></span><span></span><span></span></div>
 
-${cartaoHub()}
-
+<div class="faixa"><b>1.ª edição</b><span>Resultados do Five Challenge · 3.º trimestre 2026</span></div>
 <div class="tiles">
   <div class="tile"><span class="k">Prémios a atribuir</span><span class="v">${eur(T.premios)}</span><span class="s">Top 3 das equipas que cumprem</span></div>
   <div class="tile"><span class="k">Colaboradores a pontuar</span><span class="v">${T.pontuam}</span><span class="s">em ${T.pessoas_lista} na lista</span></div>
@@ -842,8 +849,10 @@ ${cartaoHub()}
   <div class="tile"><span class="k">Desvio global de vendas</span><span class="v ${T.desvio_pct >= 0 ? 'ok' : 'bad'}">${pctS(T.desvio_pct)}</span><span class="s">face ao mesmo período de 2025</span></div>
 </div>
 
+${cartaoHub()}
+
 <div class="sec">
-  <div class="sec-h"><h2>Five Challenge</h2><span class="hint">resultados, equipas, vendas e prémios</span></div>
+  <div class="sec-h"><h2>Five Challenge</h2><span class="hint">1.ª edição · resultados, equipas, vendas e prémios</span></div>
   <div class="panel"><div class="apps">
     ${app('global', 'i-blue', 'globo', 'Resultados globais')}
     ${app('salesscore', 'i-pink', 'medalha', 'SalesScore', `${T.equipas} equipas`)}
@@ -2416,7 +2425,9 @@ const cartoesHub = () => `
       <div class="ctrls"><button class="chip" data-go="paul-shark">Abrir o curso</button></div></div>
   </div>`;
 const cartaoHub = () => `<div class="sec">
-  <div class="sec-h"><h2>Learning Hub</h2><span class="hint">Academia Gateleven · cursos e-learning</span></div>
+  <div class="hubhero"><span class="e">Academia Gateleven · Learning Hub</span>
+    <h2>Learn. Compete. <em>Grow.</em></h2>
+    <p lang="en">The Detail is You</p></div>
   ${cartoesHub()}
 </div>`;
 VIEWS.hub = () => `<p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
