@@ -698,7 +698,8 @@ function arranca() {
     (FIN ? 'Inclui o mapa de pagamentos. Não partilhar.'
          : (ABS ? 'Inclui vendas em euros. Não partilhar fora da gestão.'
                 : 'Sem valores de vendas: os desvios aparecem só em percentagem.'));
-  if (location.hash && location.hash !== '#painel') location.hash = '#painel';
+  if (convitePaulShark() && mostrarPilotoPaulShark()) location.hash = 'keycards-grupo/ps';
+  else if (location.hash && location.hash !== '#painel') location.hash = '#painel';
   render();
 }
 </script>
@@ -2050,6 +2051,44 @@ ${kcCarrossel()}
 `;
 };
 
+/* Publicar aqui apenas ligações para ficheiros com acesso individual no alojamento.
+   O PDF privado de avaliações contém os quatro formulários de resposta. */
+const PILOTO_PAUL_SHARK = {
+  apresentacao: null,
+  sebenta: null,
+  avaliacoes: 'https://drive.google.com/file/d/1b7Ze9tza8gjPQr1OsuuN2X1dnauo12bz/view'
+};
+
+function convitePaulShark() {
+  return new URLSearchParams(location.search).get('curso') === 'paul-shark';
+}
+
+function mostrarPilotoPaulShark() {
+  if (!PERFIL || !podeVer('keycards')) return false;
+  const completo = Object.values(PILOTO_PAUL_SHARK).every(Boolean);
+  return PERFIL.id === 'admin' || (completo && convitePaulShark());
+}
+
+function painelPilotoPaulShark() {
+  if (!mostrarPilotoPaulShark()) return '';
+  const recursos = [
+    [PILOTO_PAUL_SHARK.apresentacao, 'Abrir formação'],
+    [PILOTO_PAUL_SHARK.sebenta, 'Descarregar sebenta de estudo'],
+    [PILOTO_PAUL_SHARK.avaliacoes, 'Abrir avaliações Google Forms']
+  ];
+  const links = recursos.filter(([url]) => url).map(([url, rotulo]) =>
+    `<a class="kcbtn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${rotulo}</a>`
+  ).join('');
+  const emPreparacao = recursos.some(([url]) => !url);
+  return `<section class="kc" aria-label="The Specialist Journey">
+    <span class="kctop">Academia Gateleven · FW26</span>
+    <h2>The Specialist Journey</h2>
+    <p>Quatro módulos de formação Paul &amp; Shark. Abre o índice de avaliações para escolher o Google Forms do teu módulo.</p>
+    <div class="acts">${links}</div>
+    ${emPreparacao ? '<p class="pe">Pré-visualização do Administrador. A entrada dos colaboradores abre quando os três recursos estiverem disponíveis.</p>' : ''}
+  </section>`;
+}
+
 VIEWS['keycards-grupo'] = (gid) => {
   const g = KCD.grupos.find(x => x.id === gid) || KCD.grupos[0];
   const C = kcGrupo(g.id);
@@ -2057,6 +2096,7 @@ VIEWS['keycards-grupo'] = (gid) => {
   return `
 <p class="eyebrow">Training Keycards</p><h1>${esc(g.nome)}</h1>
 <p class="lede">${esc(g.sub)}</p>
+${g.id === 'ps' ? painelPilotoPaulShark() : ''}
 ${g.id === 'natal' ? `
 <div class="panel" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(201,162,39,.12),rgba(22,35,58,.05))">
   <div style="flex:1;min-width:220px">
