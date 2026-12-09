@@ -478,6 +478,54 @@ body.curso-cheio .wrap{position:relative;z-index:99999}
 @media (max-width:640px) and (orientation:portrait){.rodar{display:block}}
 .fv-painel[hidden]{display:none!important}
 body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
+
+/* ===== Aspeto de webapp: cor, contraste e barra de navegação ===== */
+.chip{background:#fff;border:1.5px solid rgba(22,35,58,.22);color:var(--navy);padding:8px 16px;box-shadow:0 1px 2px rgba(22,35,58,.08)}
+.chip:hover{border-color:var(--navy)}
+.chip.pri{background:linear-gradient(180deg,#24406F,#16233a);border-color:#16233a;color:#fff;box-shadow:0 3px 10px rgba(22,35,58,.28)}
+.chip.ouro{background:linear-gradient(180deg,#F0D08E,#CFA23A);border-color:#B88A28;color:#2A1F08;box-shadow:0 3px 10px rgba(185,138,40,.32)}
+.pghero{margin:0 0 18px;padding:26px 28px;border-radius:20px;color:#fff;background:radial-gradient(120% 140% at 80% 0%,#24406F 0%,#101F3F 58%,#0A142B 100%)}
+.pghero .eyebrow{color:#E8C27E;margin:0 0 8px}
+.pghero h1{color:#fff;margin:0 0 8px;font-size:clamp(26px,5vw,38px)}
+.pghero .lede{color:#D6DDEC;margin:0;max-width:760px}
+.pghero.c-five{background:radial-gradient(120% 140% at 80% 0%,#7A5A1E 0%,#2E2515 55%,#17140E 100%)}
+.pghero.c-ps{background:radial-gradient(120% 140% at 80% 0%,#2D4A78 0%,#14233f 58%,#0b1630 100%)}
+.pghero.c-a5{background:radial-gradient(120% 140% at 85% 0%,#5B3FC4 0%,#1B2A63 52%,#0A142B 100%)}
+.pghero.c-q{background:radial-gradient(120% 140% at 85% 0%,#0E7C7B 0%,#12304F 55%,#0A142B 100%)}
+.temas{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tema{--ac:#2F6BFF;position:relative;background:#fff;border:1px solid rgba(22,35,58,.10);border-top:5px solid var(--ac);border-radius:16px;padding:16px;box-shadow:0 2px 6px rgba(22,35,58,.06),0 10px 24px rgba(22,35,58,.08)}
+.tema .num{width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tema b{font-size:17px;line-height:1.2}
+.tema .barra{height:8px}.tema .barra i{background:var(--ac)}
+.tema.ac1{--ac:#2BA55A}.tema.ac2{--ac:#F08A24}.tema.ac3{--ac:#7B4DFF}.tema.ac4{--ac:#D9363E}.tema.ac5{--ac:#12A5A0}
+.qop{display:flex;gap:12px;align-items:center;border-width:2px;font-weight:600}
+.qop .l{flex:0 0 28px;height:28px;border-radius:8px;background:#E8EEF8;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.qop.certa .l{background:#2E8B57;color:#fff}.qop.errada .l{background:#C0392B;color:#fff}
+#tabbar{display:none}
+@media (max-width:720px){
+  body.logado{padding-bottom:84px}
+  #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:var(--vidro);border-top:1px solid rgba(22,35,58,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(22,35,58,.10)}
+  body:not(.logado) #tabbar,body:has(#leitor) #tabbar{display:none}
+  #tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#7a8799;padding:6px 0;border-radius:12px;cursor:pointer}
+  #tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #tabbar button.on{color:var(--navy);background:rgba(201,162,39,.16)}
+  #tabbar button.on svg{stroke:#A8832C}
+  .fv-chip{bottom:84px}
+}
+
+.tema{padding:0;overflow:hidden}
+.tema>*:not(.tmi){margin-left:16px;margin-right:16px}
+.tema>.barra{margin-top:2px}
+.tema>.ctrls{margin-bottom:16px}
+.tema>b{margin-top:12px}
+.tmi{position:relative;aspect-ratio:16/9;background:#0A142B}
+.tmi img{width:100%;height:100%;object-fit:cover;display:block}
+.tmi::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(10,20,43,.55))}
+.tmi .num{position:absolute;left:12px;bottom:10px;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pghero.img{background:linear-gradient(90deg,rgba(10,20,43,.97) 38%,rgba(10,20,43,.55) 100%),var(--bg) center/cover}
+.qth{display:block;position:relative;margin:4px 0 12px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;max-width:360px}
+.qth img{display:block;width:100%;border-radius:12px;border:2px solid rgba(22,35,58,.15)}
+.qth span{position:absolute;left:8px;bottom:8px;background:rgba(10,20,43,.85);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -722,6 +770,24 @@ function render() {
   window.scrollTo(0, 0);
   document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
   if (window.__depois) { const f2 = window.__depois; window.__depois = null; f2(); }
+  barraInferior(v);
+}
+const TABIC = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  hub: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/>',
+  tek: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  ajuda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2"/><path d="M12 17h.01"/>',
+};
+function barraInferior(v) {
+  let nav = document.getElementById('tabbar');
+  if (!nav) { nav = document.createElement('nav'); nav.id = 'tabbar'; nav.setAttribute('aria-label', 'Navegação'); document.body.appendChild(nav); }
+  document.body.classList.toggle('logado', !!PERFIL);
+  if (!PERFIL) { nav.innerHTML = ''; return; }
+  const itens = [['painel', 'Home', 'home', ['painel']], ['hub', 'Learning Hub', 'hub', ['hub', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'quiz']]];
+  if (podeVer('tek')) itens.push(['tek', 'TekScore', 'tek', ['tek', 'tek-testes', 'tek-equipas', 'tek-pessoas', 'tek-evolucao', 'tek-equipa']]);
+  if (podeVer('ajuda')) itens.push(['ajuda', 'Ajuda', 'ajuda', ['ajuda']]);
+  nav.innerHTML = itens.map(i => `<button type="button" data-go="${i[0]}" class="${i[3].includes(v) ? 'on' : ''}"><svg viewBox="0 0 24 24">${TABIC[i[2]]}</svg>${i[1]}</button>`).join('');
+  nav.querySelectorAll('[data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
 }
 window.addEventListener('hashchange', render);
 document.getElementById('back').onclick = () => ir('painel');
@@ -2472,7 +2538,7 @@ const CURSOS = {
   },
 };
 CURSOS.a5 = {
-  nome: 'Commercial Intelligence Academy · Álbum 05', antetitulo: 'Álbum 05 · Commercial Intelligence Academy', dir: 'learning-hub/album05/', vista: 'ver-a5', indice: 'academia',
+  nome: 'Commercial Intelligence Academy · Álbum 05', antetitulo: 'Álbum 05 · Commercial Intelligence Academy', dir: 'learning-hub/album05/', vista: 'ver-a5', indice: 'academia', capaOff: 2,
   data: {"links":[[[70.5,93.73,26.63,5.2,1]],[[3.75,30.0,45.0,11.07,2],[50.63,30.0,45.0,11.07,9],[3.75,43.73,45.0,11.07,18],[50.63,43.73,45.0,11.07,21],[3.75,57.47,45.0,11.07,32],[50.63,57.47,45.0,11.07,35],[3.75,71.2,45.0,11.07,42]],[[3.75,30.0,45.0,10.93,3],[50.63,30.0,45.0,10.93,5],[3.75,43.73,45.0,10.93,7],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,4]],[[1.5,94.0,12.38,4.93,3],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,5]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,6]],[[1.5,94.0,12.38,4.93,5],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,7]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,8]],[[1.5,94.0,12.38,4.93,7],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,9]],[[3.75,30.0,45.0,10.93,10],[50.63,30.0,45.0,10.93,12],[3.75,43.73,45.0,10.93,14],[50.63,43.73,45.0,10.93,16],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,11]],[[1.5,94.0,12.38,4.93,10],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,12]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,13]],[[1.5,94.0,12.38,4.93,12],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,14]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,15]],[[1.5,94.0,12.38,4.93,14],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,16]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,17]],[[1.5,94.0,12.38,4.93,16],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,18]],[[3.75,30.0,45.0,10.93,19],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,18],[75.15,91.6,21.15,5.73,20]],[[1.5,94.0,12.38,4.93,19],[15.15,94.0,11.25,4.93,18],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,21]],[[3.75,30.0,45.0,10.93,22],[50.63,30.0,45.0,10.93,24],[3.75,43.73,45.0,10.93,26],[50.63,43.73,45.0,10.93,28],[3.75,57.47,45.0,10.93,30],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,23]],[[1.5,94.0,12.38,4.93,22],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,24]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,25]],[[1.5,94.0,12.38,4.93,24],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,26]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,27]],[[1.5,94.0,12.38,4.93,26],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,28]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,29]],[[1.5,94.0,12.38,4.93,28],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,30]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,31]],[[1.5,94.0,12.38,4.93,30],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,32]],[[3.75,30.0,45.0,10.93,33],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,32],[75.15,91.6,21.15,5.73,34]],[[1.5,94.0,12.38,4.93,33],[15.15,94.0,11.25,4.93,32],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,35]],[[3.75,30.0,45.0,10.93,36],[50.63,30.0,45.0,10.93,38],[3.75,43.73,45.0,10.93,40],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,37]],[[1.5,94.0,12.38,4.93,36],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,38]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,39]],[[1.5,94.0,12.38,4.93,38],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,40]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,41]],[[1.5,94.0,12.38,4.93,40],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,42]],[[3.75,30.0,45.0,10.93,43],[50.63,30.0,45.0,10.93,45],[3.75,43.73,45.0,10.93,47],[50.63,43.73,45.0,10.93,49],[3.75,57.47,45.0,10.93,51],[50.63,57.47,45.0,10.93,53],[3.75,71.2,45.0,10.93,55],[50.63,71.2,45.0,10.93,57],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,44]],[[1.5,94.0,12.38,4.93,43],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,45]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,46]],[[1.5,94.0,12.38,4.93,45],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,47]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,48]],[[1.5,94.0,12.38,4.93,47],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,49]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,50]],[[1.5,94.0,12.38,4.93,49],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,51]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,52]],[[1.5,94.0,12.38,4.93,51],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,53]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,54]],[[1.5,94.0,12.38,4.93,53],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,55]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,56]],[[1.5,94.0,12.38,4.93,55],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,57]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,58]],[[1.5,94.0,12.38,4.93,57],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,59]],[[41.25,88.67,17.47,6.67,1]]],"perguntas":[]},
   temas: [['Human Intelligence', 3, 9, '3 aulas · alimenta os TekScore 5 e 6'], ['Christmas Intelligence', 10, 18, '4 aulas · conversas e histórias de presente'],
     ['Victorinox', 19, 21, '1 aula · New Generation'], ['Piquadro Ambassador', 22, 32, '5 aulas · marca, mobilidade, viagem e benefício'],
@@ -2513,19 +2579,20 @@ const cartaoHub = () => `<div class="sec">
     <p lang="en">The Detail is You</p></div>
   ${cartoesHub()}
 </div>`;
-VIEWS.hub = () => `<p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
-<p class="lede">Escolhe o módulo que queres estudar.</p>${cartoesHub()}`;
+VIEWS.hub = () => `<div class="pghero"><p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
+<p class="lede">Escolhe o módulo que queres estudar.</p></div>${cartoesHub()}`;
 
+const mini = (c, n) => c.dir + 't/' + String(n).padStart(2, '0') + '.webp';
 const melhorQuiz = k => { const m = le('hub-quiz-' + k, null); return m === null ? '' : ' · melhor ' + m + '/' + QUIZZES[k].perguntas.length; };
 function temasHtml(id) {
   const c = CURSOS[id], v = vistos(id);
   return `<div class="temas">${c.temas.map((t, i) => {
     const total = t[2] - t[1] + 1;
     let n = 0; for (let i = t[1]; i <= t[2]; i++) if (v.has(i)) n++;
-    return `<div class="tema"><b>${esc(t[0])}${n === total ? ' ✓' : ''}</b><small>${esc(t[3])}</small>
+    return `<div class="tema ac${i % 6}"><div class="tmi"><img src="${mini(c, t[1] + (c.capaOff || 0))}" alt="" loading="lazy"><div class="num">${i + 1}</div></div><b>${esc(t[0])}${n === total ? ' ✓' : ''}</b><small>${esc(t[3])}</small>
       <div class="barra"><i style="width:${Math.round(n / total * 100)}%"></i></div><small>${n} de ${total} slides vistos</small>
-      <div class="ctrls"><button class="chip" data-go="${c.vista}/${t[1]}">Estudar</button>
-      ${QUIZZES[id + '-' + i] ? `<button class="chip" data-go="quiz/${id}-${i}">Treinar${melhorQuiz(id + '-' + i)}</button>` : ''}
+      <div class="ctrls"><button class="chip pri" data-go="${c.vista}/${t[1]}">Estudar</button>
+      ${QUIZZES[id + '-' + i] ? `<button class="chip ouro" data-go="quiz/${id}-${i}">Treinar${melhorQuiz(id + '-' + i)}</button>` : ''}
       ${t[4] ? `<a class="chip" href="${t[4]}" target="_blank" rel="noopener">Fazer teste · ${t[5]}</a>` : ''}</div></div>`;
   }).join('')}</div>`;
 }
@@ -2540,10 +2607,10 @@ const testesFive = () => {
     <button class="chip" data-go="testes">QR codes</button></div></div></div>`;
 };
 VIEWS.five = () => `
-<p class="eyebrow">First Class G11 · Módulo FIVE</p><h1>We are FIVE</h1>
-<p class="lede">O nosso modelo comercial. Percurso base de 80 minutos, com aprofundamentos. Sem avaliação formal: o conhecimento é testado nos Kahoot.</p>
+<div class="pghero c-five img" style="--bg:url(learning-hub/five/capa2.webp)"><p class="eyebrow">First Class G11 · Módulo FIVE</p><h1>We are FIVE</h1>
+<p class="lede">O nosso modelo comercial. Percurso base de 80 minutos, com aprofundamentos. Sem avaliação formal: o conhecimento é testado nos Kahoot.</p></div>
 <div class="panel">
-  <div class="ctrls"><button class="chip" data-go="ver-five/1">Começar</button>${retomar('five')}</div>
+  <div class="ctrls"><button class="chip pri" data-go="ver-five/1">Começar</button>${retomar('five')}</div>
   <h3 style="margin-top:16px">Revisão rápida para o Kahoot · as 5 etapas</h3>
   <div class="ctrls">${CURSOS.five.etapas.map((e, i) => `<button class="chip" data-go="ver-five/${e[1]}">${i + 1} · ${esc(e[0])}</button>`).join('')}</div>
 </div>
@@ -2551,17 +2618,17 @@ ${testesFive()}
 <div class="sec"><div class="sec-h"><h2>Temas</h2></div>${temasHtml('five')}</div>`;
 
 VIEWS.academia = () => `
-<p class="eyebrow">Learning Hub · Álbum 05</p><h1>Commercial Intelligence Academy</h1>
-<p class="lede">E-learning individual. Escolhe um percurso, lê cada keycard ao teu ritmo e responde primeiro à pergunta de reflexão. Estes conteúdos alimentam os Kahoot do TekScore. Sem avaliação formal.</p>
-<div class="panel"><div class="ctrls"><button class="chip" data-go="ver-a5/1">Começar</button>${retomar('a5')}
+<div class="pghero c-a5 img" style="--bg:url(learning-hub/album05/12.webp)"><p class="eyebrow">Learning Hub · Álbum 05</p><h1>Commercial Intelligence Academy</h1>
+<p class="lede">E-learning individual. Escolhe um percurso, lê cada keycard ao teu ritmo e responde primeiro à pergunta de reflexão. Estes conteúdos alimentam os Kahoot do TekScore. Sem avaliação formal.</p></div>
+<div class="panel"><div class="ctrls"><button class="chip pri" data-go="ver-a5/1">Começar</button>${retomar('a5')}
   <button class="chip" data-go="ver-a5/2">Escolher percurso</button></div></div>
 <div class="sec"><div class="sec-h"><h2>Percursos</h2></div>${temasHtml('a5')}</div>`;
 
 VIEWS['paul-shark'] = () => `
-<p class="eyebrow">Paul &amp; Shark · FW26</p><h1>The Specialist Journey</h1>
-<p class="lede">Quatro módulos, 30 horas. Estuda, faz o teste de cada módulo com o mesmo código Sendys (mantém os zeros iniciais) e atinge no mínimo 80% na média final, ponderada pelas horas de cada módulo.</p>
+<div class="pghero c-ps img" style="--bg:url(learning-hub/paul-shark/capa.webp)"><p class="eyebrow">Paul &amp; Shark · FW26</p><h1>The Specialist Journey</h1>
+<p class="lede">Quatro módulos, 30 horas. Estuda, faz o teste de cada módulo com o mesmo código Sendys (mantém os zeros iniciais) e atinge no mínimo 80% na média final, ponderada pelas horas de cada módulo.</p></div>
 <div class="panel"><div class="ctrls">
-  <button class="chip" data-go="ver-ps/1">Começar</button>${retomar('ps')}
+  <button class="chip pri" data-go="ver-ps/1">Começar</button>${retomar('ps')}
   <button class="chip" data-go="ver-ps/63">Glossário técnico</button>
   <a class="chip" href="${CURSOS.ps.dir}sebenta.pdf" target="_blank" rel="noopener">Abrir a sebenta</a>
   <a class="chip" href="${CURSOS.ps.dir}sebenta.pdf" download="Paul e Shark Sebenta de Estudo.pdf">Descarregar a sebenta</a>
@@ -2643,7 +2710,7 @@ VIEWS.quiz = k => {
         const m = le('hub-quiz-' + k, null); if (m === null || certas > m) guarda('hub-quiz-' + k, certas);
         v.innerHTML = `<div class="panel"><h2>${certas} de ${N}</h2>
           <p>${certas === N ? 'Perfeito. Já podes ir ao Kahoot com confiança.' : certas >= N * 0.8 ? 'Muito bem. Revê só os pontos que falharam.' : 'Revê o percurso e tenta outra vez. O treino não tem limite.'}</p>
-          <div class="ctrls"><button class="chip" id="qrep">Repetir</button><button class="chip" data-go="${c.indice}">Voltar ao percurso</button>
+          <div class="ctrls"><button class="chip pri" id="qrep">Repetir</button><button class="chip" data-go="${c.indice}">Voltar ao percurso</button>
           <button class="chip" data-go="${c.vista}/${c.temas[+k.split('-')[1]][1]}">Rever os keycards</button></div></div>`;
         document.getElementById('qrep').onclick = () => { i = 0; certas = 0; mostra(); };
         v.querySelectorAll('[data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
@@ -2652,23 +2719,23 @@ VIEWS.quiz = k => {
       const p = q.perguntas[i], ops = baralha(p.o.map((t, j) => ({ t, ok: j === p.c })));
       v.innerHTML = `<div class="panel"><div class="barra"><i style="width:${Math.round(i / N * 100)}%"></i></div>
         <small>Pergunta ${i + 1} de ${N}</small><h3 style="margin:8px 0 14px">${esc(p.p)}</h3>
-        <div class="qops">${ops.map((o, j) => `<button type="button" class="qop" data-j="${j}">${esc(o.t)}</button>`).join('')}</div>
+        <div class="qops">${ops.map((o, j) => `<button type="button" class="qop" data-j="${j}"><span class="l">${'ABCD'[j]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
         <div id="qfb"></div></div>`;
       v.querySelectorAll('.qop').forEach(b => b.onclick = () => {
         const o = ops[+b.dataset.j];
         v.querySelectorAll('.qop').forEach((x, j) => { x.disabled = true; if (ops[j].ok) x.classList.add('certa'); });
         if (!o.ok) b.classList.add('errada'); else certas++;
         document.getElementById('qfb').innerHTML = `<p class="qexp"><b>${o.ok ? 'Certo.' : 'Não é essa.'}</b> ${esc(p.e)}</p>
-          <div class="ctrls"><button class="chip" id="qseg">${i + 1 < N ? 'Seguinte' : 'Ver resultado'}</button>
-          <button class="chip" data-go="${c.vista}/${p.s}">Rever o keycard</button></div>`;
+          <button type="button" class="qth" data-go="${c.vista}/${p.s}" aria-label="Rever o keycard"><img src="${mini(c, p.s)}" alt="Keycard"><span>Rever o keycard</span></button>
+          <div class="ctrls"><button class="chip pri" id="qseg">${i + 1 < N ? 'Seguinte' : 'Ver resultado'}</button></div>`;
         document.getElementById('qseg').onclick = () => { i++; mostra(); };
         document.querySelectorAll('#qfb [data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
       });
     };
     mostra();
   };
-  return `<p class="eyebrow">Treino · ${esc(c.nome)}</p><h1>${esc(q.titulo)}</h1>
-<p class="lede">Perguntas de treino com as respostas explicadas. Não contam para o TekScore e o resultado fica só neste aparelho.</p>
+  return `<div class="pghero c-q"><p class="eyebrow">Treino · ${esc(c.nome)}</p><h1>${esc(q.titulo)}</h1>
+<p class="lede">Perguntas de treino com as respostas explicadas. Não contam para o TekScore e o resultado fica só neste aparelho.</p></div>
 <div id="quizbox"></div>`;
 };
 VIEWS['ver-ps'] = leitor('ps');
