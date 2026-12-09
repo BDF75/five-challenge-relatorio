@@ -487,6 +487,22 @@ tr.tarja span{display:block;padding:11px 12px;border-radius:10px;background:#3A4
 .md i{font-style:normal;font-size:28px}.md b{font-size:13px}.md small{font-size:11px;color:var(--muted)}
 .md.on{filter:none;opacity:1;background:linear-gradient(160deg,#FBF1DC,#F1E1BF);box-shadow:0 6px 16px rgba(217,168,102,.28)}
 .mn{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.post{margin:0 0 16px;max-width:520px;margin-left:auto;margin-right:auto;padding:14px 14px 18px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:12px}.ph b{display:block;font-size:14px}.ph small{color:var(--muted);font-size:12px}
+.av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1CC,#E8C27E 45%,#A8832C);box-shadow:0 0 14px rgba(232,194,126,.7)}
+.pcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+.pcar::-webkit-scrollbar{display:none}
+.pcar img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;display:block}
+.pdots{display:flex;justify-content:center;gap:6px;margin:10px 0 6px}
+.pdots i{width:7px;height:7px;border-radius:50%;background:rgba(22,35,58,.2);transition:.2s}.pdots i.on{background:#D9A866;width:18px;border-radius:9px}
+.pcap{margin:4px 2px 12px;font-size:14px;line-height:1.45}
+.e2bars{display:flex;flex-direction:column;gap:14px}
+.e2t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.e2t b{color:#8A5A1E}
+.e2g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.e2c{display:flex;flex-direction:column;gap:8px}.e2c+.e2c{margin-top:0}
+.e2n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#E8C27E;font-weight:800;display:flex;align-items:center;justify-content:center}
+.e2c h3{margin:0;font-size:17px}.e2c p{margin:0;color:var(--muted);font-size:14px}.e2d{flex:1}.e2d b{color:var(--navy)}
+.e2c .chip{align-self:flex-start}
 .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#F1E6D3;color:#8A5A1E;margin-bottom:8px}
 .temas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tema{background:var(--card,#fff);border:1px solid rgba(20,38,79,.12);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -819,7 +835,7 @@ function barraInferior(v) {
   if (!nav) { nav = document.createElement('nav'); nav.id = 'tabbar'; nav.setAttribute('aria-label', 'Navegação'); document.body.appendChild(nav); }
   document.body.classList.toggle('logado', !!PERFIL);
   if (!PERFIL) { nav.innerHTML = ''; return; }
-  const itens = [['painel', 'Home', 'home', ['painel']], ['hub', 'Learning Hub', 'hub', ['hub', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'quiz']]];
+  const itens = [['painel', 'Home', 'home', ['painel']], ['hub', 'Learning Hub', 'hub', ['hub', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'quiz', 'edicao2']]];
   if (podeVer('tek')) itens.push(['tek', 'TekScore', 'tek', ['tek', 'tek-testes', 'tek-equipas', 'tek-pessoas', 'tek-evolucao', 'tek-equipa']]);
   if (podeVer('ajuda')) itens.push(['ajuda', 'Ajuda', 'ajuda', ['ajuda']]);
   nav.innerHTML = itens.map(i => `<button type="button" data-go="${i[0]}" class="${i[3].includes(v) ? 'on' : ''}"><svg viewBox="0 0 24 24">${TABIC[i[2]]}</svg>${i[1]}</button>`).join('');
@@ -2640,6 +2656,32 @@ const hubMedalhas = () => {
     <div class="mg">${M.map(m => `<div class="md ${m[3] ? 'on' : ''}" title="${esc(m[2])}"><i>${m[0]}</i><b>${esc(m[1])}</b><small>${m[3] ? 'Conquistada' : esc(m[2])}</small></div>`).join('')}</div>
     <p class="mn">Ficam guardadas só neste aparelho.</p></div>`;
 };
+const ED2 = 'learning-hub/edicao2/';
+const postEd2 = () => `<div class="panel post">
+  <div class="ph"><div class="av"></div><div><b>FIVE · Gateleven</b><small>Novidade · 2.ª edição</small></div></div>
+  <div class="pcar" id="pcar">${[1, 2, 3].map(i => `<img src="${ED2}s${i}.webp" alt="Five Challenge, 2.ª edição, ${i} de 3" loading="lazy">`).join('')}</div>
+  <div class="pdots" id="pdots"><i class="on"></i><i></i><i></i></div>
+  <p class="pcap">Cinco indicadores. Um caminho. Para crescer. Vê como se pontua na 2.ª edição e onde treinar cada um deles.</p>
+  <button class="chip pri" data-go="edicao2">Ver o detalhe</button>
+</div>`;
+document.addEventListener('scroll', e => {
+  const c = e.target && e.target.id === 'pcar' ? e.target : null; if (!c) return;
+  const i = Math.round(c.scrollLeft / c.clientWidth);
+  document.querySelectorAll('#pdots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}, true);
+const IND2 = [
+  ['Concretização', 30, 'Mede quantas oportunidades de venda se concretizam.', 'Segue o modelo FIVE, do acolhimento ao fecho.', 'five', 'Abrir o módulo FIVE'],
+  ['TekScore', 20, 'Mede o conhecimento de marcas, produtos e processos.', 'Lê os keycards e treina com os quizzes.', 'academia', 'Ir treinar'],
+  ['API Score', 20, 'A avaliação mensal de desempenho, dada pelo teu supervisor em conversa de feedback. Novidade da 2.ª edição.', 'Usa essa conversa para combinar o próximo passo.', 'five', 'Rever atitude e comportamento'],
+  ['UPT', 15, 'Unidades por transação: quantas peças leva cada cliente.', 'Sugere o look completo e os complementos.', 'five', 'Rever a etapa Trade'],
+  ['TM', 15, 'Ticket médio: o valor de cada compra.', 'Aconselha, cria valor e propõe a melhor solução.', 'academia', 'Ver os keycards'],
+];
+VIEWS.edicao2 = () => `
+<div class="pghero"><p class="eyebrow">Five Challenge · 2.ª edição</p><h1>Como se pontua</h1>
+<p class="lede">Cinco indicadores. Um caminho. Para crescer. Cada indicador é calculado numa escala de 0 a 100, igual para todos.</p></div>
+<div class="panel"><div class="e2bars">${IND2.map(x => `<div class="e2b"><div class="e2t"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="barra"><i style="width:${x[1] / 30 * 100}%"></i></div></div>`).join('')}</div></div>
+<div class="sec"><div class="sec-h"><h2>Onde crescer em cada um</h2></div><div class="e2g">${IND2.map((x, i) => `<div class="panel e2c"><div class="e2n">${i + 1}</div><h3>${x[0]} · ${x[1]}%</h3><p>${x[2]}</p><p class="e2d"><b>Como crescer:</b> ${x[3]}</p><button class="chip" data-go="${x[4]}">${x[5]}</button></div>`).join('')}</div></div>
+<p class="mn">The Detail is You.</p>`;
 const cartoesHub = () => `<div class="hcg">
   ${cartaoCurso('five', 'five', 'c-five', CURSOS.five.dir + 'capa2.webp', 'FIVE · Sales Experience Model', 'O nosso modelo comercial: Welcome, Engage &amp; Discover, Show, Trade, Close.', 'Em destaque', 'temas')}
   ${cartaoCurso('ps', 'paul-shark', 'c-ps', CURSOS.ps.dir + 'capa.webp', 'Paul &amp; Shark · The Specialist Journey', '4 módulos, 30 horas, sebenta e testes. Média mínima de 80%.', '', 'módulos')}
@@ -2651,6 +2693,7 @@ const cartaoHub = () => { const r = hubRetoma(); return `<div class="sec">
     <p lang="en">The Detail is You</p>
     <button class="hbtn" data-go="${r.go}"><b>${r.txt}</b><small>${r.sub}</small></button>
     <div class="hstats">${hubStats()}</div></div>
+  ${postEd2()}
   ${cartoesHub()}
   ${hubMedalhas()}
 </div>`; };
