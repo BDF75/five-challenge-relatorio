@@ -504,6 +504,13 @@ tr.tarja span{display:block;padding:11px 12px;border-radius:10px;background:#3A4
 .post .chip{justify-self:start}
 .pcap{font-size:15px;margin:14px 2px 12px;max-width:760px}
 }
+.inst{margin-top:16px;border-left:4px solid #D9A866;background:linear-gradient(135deg,rgba(251,241,220,.85),rgba(255,255,255,.75))}
+.iic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:10px;border-radius:11px;background:var(--navy);font-size:17px;vertical-align:middle}
+.ih{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.ih h3{margin:0 0 4px;font-size:18px}.ih p{margin:0;color:var(--muted);font-size:14px;max-width:560px}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.ib{background:rgba(22,35,58,.04);border-radius:14px;padding:14px 16px}.ib>b{display:block;margin-bottom:6px}
+.ib{background:rgba(255,255,255,.75);border:1px solid rgba(217,168,102,.35)}
+.ib ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink)}.ib li::marker{color:#B5761F;font-weight:800}
 .e2bars{display:flex;flex-direction:column;gap:14px}
 .e2t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.e2t b{color:#8A5A1E}
 .e2g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -2690,6 +2697,16 @@ VIEWS.edicao2 = () => `
 <div class="panel"><div class="e2bars">${IND2.map(x => `<div class="e2b"><div class="e2t"><span>${x[0]}</span><b>${x[1]}%</b></div><div class="barra"><i style="width:${x[1] / 30 * 100}%"></i></div></div>`).join('')}</div></div>
 <div class="sec"><div class="sec-h"><h2>Onde crescer em cada um</h2></div><div class="e2g">${IND2.map((x, i) => `<div class="panel e2c"><div class="e2n">${i + 1}</div><h3>${x[0]} · ${x[1]}%</h3><p>${x[2]}</p><p class="e2d"><b>Como crescer:</b> ${x[3]}</p><button class="chip" data-go="${x[4]}">${x[5]}</button></div>`).join('')}</div></div>
 <p class="mn">The Detail is You.</p>`;
+const cartaoInstalar = () => {
+  const jaApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (jaApp || le('hub-instalar-fechado', false)) return '';
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), and = /Android/.test(ua);
+  const bi = `<div class="ib"><b>iPhone</b><ol><li>Abre esta página no <b>Safari</b>.</li><li>Toca em <b>Partilhar</b> (o quadrado com a seta para cima).</li><li>Escolhe <b>Adicionar ao ecrã principal</b> e confirma.</li></ol></div>`;
+  const ba = `<div class="ib"><b>Android</b><ol><li>Abre esta página no <b>Chrome</b>.</li><li>Toca nos <b>três pontos</b> no canto de cima.</li><li>Escolhe <b>Instalar aplicação</b> (ou Adicionar ao ecrã principal) e confirma.</li></ol></div>`;
+  return `<div class="panel inst"><div class="ih"><div><h3><span class="iic">📲</span>Leva o FIVE no telemóvel</h3><p>Opcional: instala só se quiseres. Fica um ícone no ecrã e abre como uma app, sem barra do navegador.</p></div>
+    <button class="chip" onclick="guarda('hub-instalar-fechado', true); this.closest('.inst').remove()">Agora não</button></div>
+    <div class="ig">${ios ? bi : and ? ba : bi + ba}</div></div>`;
+};
 const cartoesHub = () => `<div class="hcg">
   ${cartaoCurso('five', 'five', 'c-five', CURSOS.five.dir + 'capa2.webp', 'FIVE · Sales Experience Model', 'O nosso modelo comercial: Welcome, Engage &amp; Discover, Show, Trade, Close.', 'Em destaque', 'temas')}
   ${cartaoCurso('ps', 'paul-shark', 'c-ps', CURSOS.ps.dir + 'capa.webp', 'Paul &amp; Shark · The Specialist Journey', '4 módulos, 30 horas, sebenta e testes. Média mínima de 80%.', '', 'módulos')}
@@ -2704,9 +2721,10 @@ const cartaoHub = () => { const r = hubRetoma(); return `<div class="sec">
   ${postEd2()}
   ${cartoesHub()}
   ${hubMedalhas()}
+  ${cartaoInstalar()}
 </div>`; };
 VIEWS.hub = () => `<div class="pghero"><p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
-<p class="lede">Escolhe o módulo que queres estudar.</p></div>${cartoesHub()}${hubMedalhas()}`;
+<p class="lede">Escolhe o módulo que queres estudar.</p></div>${cartoesHub()}${hubMedalhas()}${cartaoInstalar()}`;
 
 const mini = (c, n) => c.dir + 't/' + String(n).padStart(2, '0') + '.webp';
 const melhorQuiz = k => { const m = le('hub-quiz-' + k, null); return m === null ? '' : ' · melhor ' + m + '/' + QUIZZES[k].perguntas.length; };
