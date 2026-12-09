@@ -439,6 +439,13 @@ a.chip{text-decoration:none;display:inline-block}
 .g11tz small{display:block;font-size:10.5px;color:#6F7891}
 tr.tarja td{padding:8px 6px;text-align:center}
 tr.tarja span{display:block;padding:11px 12px;border-radius:10px;background:#3A4357;color:#E6E9F0;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.qops{display:grid;gap:10px}
+.qop{text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid #D5DCE8;background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink,#16213A)}
+.qop:hover:not(:disabled){border-color:#D9A866}
+.qop:disabled{cursor:default}
+.qop.certa{border-color:#2E8B57;background:#E8F6EE}
+.qop.errada{border-color:#C0392B;background:#FBEAE8}
+.qexp{margin:14px 0 10px}
 .hubhero{margin:0 0 14px;padding:34px 28px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#24406F 0%,#101F3F 55%,#0A142B 100%)}
 .hubhero .e{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E8C27E}
 .hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
@@ -800,7 +807,7 @@ function arranca() {
     (FIN ? 'Inclui o mapa de pagamentos. Não partilhar.'
          : (ABS ? 'Inclui vendas em euros. Não partilhar fora da gestão.'
                 : 'Sem valores de vendas: os desvios aparecem só em percentagem.'));
-  if (location.hash && location.hash !== '#painel' && !/^#(hub|five|paul-shark|ver-five|ver-ps)(\/|$)/.test(location.hash)) location.hash = '#painel';
+  if (location.hash && location.hash !== '#painel' && !/^#(hub|five|paul-shark|academia|ver-five|ver-ps|ver-a5|quiz)(\/|$)/.test(location.hash)) location.hash = '#painel';
   render();
 }
 </script>
@@ -2464,6 +2471,15 @@ const CURSOS = {
       ['04 · Seasonal Intelligence', 55, 61, '4 horas', FORM('1FAIpQLSdTZHKXAbSpQlK4MAe6daUdYAHF7Rb6dKlNjnxWotJK6_dZFw'), 10]],
   },
 };
+CURSOS.a5 = {
+  nome: 'Commercial Intelligence Academy · Álbum 05', antetitulo: 'Álbum 05 · Commercial Intelligence Academy', dir: 'learning-hub/album05/', vista: 'ver-a5', indice: 'academia',
+  data: {"links":[[[70.5,93.73,26.63,5.2,1]],[[3.75,30.0,45.0,11.07,2],[50.63,30.0,45.0,11.07,9],[3.75,43.73,45.0,11.07,18],[50.63,43.73,45.0,11.07,21],[3.75,57.47,45.0,11.07,32],[50.63,57.47,45.0,11.07,35],[3.75,71.2,45.0,11.07,42]],[[3.75,30.0,45.0,10.93,3],[50.63,30.0,45.0,10.93,5],[3.75,43.73,45.0,10.93,7],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,4]],[[1.5,94.0,12.38,4.93,3],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,5]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,6]],[[1.5,94.0,12.38,4.93,5],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,7]],[[3.75,91.6,15.0,5.73,2],[75.15,91.6,21.15,5.73,8]],[[1.5,94.0,12.38,4.93,7],[15.15,94.0,11.25,4.93,2],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,9]],[[3.75,30.0,45.0,10.93,10],[50.63,30.0,45.0,10.93,12],[3.75,43.73,45.0,10.93,14],[50.63,43.73,45.0,10.93,16],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,11]],[[1.5,94.0,12.38,4.93,10],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,12]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,13]],[[1.5,94.0,12.38,4.93,12],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,14]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,15]],[[1.5,94.0,12.38,4.93,14],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,16]],[[3.75,91.6,15.0,5.73,9],[75.15,91.6,21.15,5.73,17]],[[1.5,94.0,12.38,4.93,16],[15.15,94.0,11.25,4.93,9],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,18]],[[3.75,30.0,45.0,10.93,19],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,18],[75.15,91.6,21.15,5.73,20]],[[1.5,94.0,12.38,4.93,19],[15.15,94.0,11.25,4.93,18],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,21]],[[3.75,30.0,45.0,10.93,22],[50.63,30.0,45.0,10.93,24],[3.75,43.73,45.0,10.93,26],[50.63,43.73,45.0,10.93,28],[3.75,57.47,45.0,10.93,30],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,23]],[[1.5,94.0,12.38,4.93,22],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,24]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,25]],[[1.5,94.0,12.38,4.93,24],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,26]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,27]],[[1.5,94.0,12.38,4.93,26],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,28]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,29]],[[1.5,94.0,12.38,4.93,28],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,30]],[[3.75,91.6,15.0,5.73,21],[75.15,91.6,21.15,5.73,31]],[[1.5,94.0,12.38,4.93,30],[15.15,94.0,11.25,4.93,21],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,32]],[[3.75,30.0,45.0,10.93,33],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,32],[75.15,91.6,21.15,5.73,34]],[[1.5,94.0,12.38,4.93,33],[15.15,94.0,11.25,4.93,32],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,35]],[[3.75,30.0,45.0,10.93,36],[50.63,30.0,45.0,10.93,38],[3.75,43.73,45.0,10.93,40],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,37]],[[1.5,94.0,12.38,4.93,36],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,38]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,39]],[[1.5,94.0,12.38,4.93,38],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,40]],[[3.75,91.6,15.0,5.73,35],[75.15,91.6,21.15,5.73,41]],[[1.5,94.0,12.38,4.93,40],[15.15,94.0,11.25,4.93,35],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,42]],[[3.75,30.0,45.0,10.93,43],[50.63,30.0,45.0,10.93,45],[3.75,43.73,45.0,10.93,47],[50.63,43.73,45.0,10.93,49],[3.75,57.47,45.0,10.93,51],[50.63,57.47,45.0,10.93,53],[3.75,71.2,45.0,10.93,55],[50.63,71.2,45.0,10.93,57],[3.75,92.27,12.0,5.2,1]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,44]],[[1.5,94.0,12.38,4.93,43],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,45]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,46]],[[1.5,94.0,12.38,4.93,45],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,47]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,48]],[[1.5,94.0,12.38,4.93,47],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,49]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,50]],[[1.5,94.0,12.38,4.93,49],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,51]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,52]],[[1.5,94.0,12.38,4.93,51],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,53]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,54]],[[1.5,94.0,12.38,4.93,53],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,55]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,56]],[[1.5,94.0,12.38,4.93,55],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,57]],[[3.75,91.6,15.0,5.73,42],[75.15,91.6,21.15,5.73,58]],[[1.5,94.0,12.38,4.93,57],[15.15,94.0,11.25,4.93,42],[27.6,94.0,8.25,4.93,1],[76.65,94.0,21.75,4.93,59]],[[41.25,88.67,17.47,6.67,1]]],"perguntas":[]},
+  temas: [['Human Intelligence', 3, 9, '3 aulas · alimenta os TekScore 5 e 6'], ['Christmas Intelligence', 10, 18, '4 aulas · conversas e histórias de presente'],
+    ['Victorinox', 19, 21, '1 aula · New Generation'], ['Piquadro Ambassador', 22, 32, '5 aulas · marca, mobilidade, viagem e benefício'],
+    ['FIVE Intelligence', 33, 35, '1 aula · FIVE em 5 minutos'], ['Sports at Heart', 36, 42, '3 aulas · nova época e Portugal 2026'],
+    ['Knowledge Library · Arquivo', 43, 59, '8 aulas · consulta histórica por marca']],
+};
+const QUIZZES = {"a5-0":{"titulo":"Human Intelligence","perguntas":[{"p":"Estás a arrumar produto num período calmo. O que mantém a tua presença profissional?","o":["Escolher tarefas que permitam acompanhar a entrada da loja","Ficar atrás do balcão a olhar para o telemóvel","Concentrar-te só na tarefa, sem olhar para a porta","Esperar que o cliente te procure e peça ajuda"],"c":0,"e":"Em períodos calmos, escolhe tarefas que permitam acompanhar a entrada e reavalia a reposição quando muda o movimento.","s":5},{"p":"Aproximas-te de um cliente e ele recua. O que fazes?","o":["Aumentas a distância e manténs-te acessível, sem o seguir","Avanças mais e repetes a abordagem até ele responder","Acompanhas o cliente pela loja para não o perder","Deixas de olhar para ele e voltas só quando ele te chamar"],"c":0,"e":"Respeita o espaço interpessoal: se o cliente recua, aumenta a distância e mantém-te acessível, sem seguir nem repetir abordagens.","s":5},{"p":"Já estás a atender e entra outro cliente. Qual é a melhor atitude?","o":["Reconheceres quem chega e indicares como será prestado apoio","Fingires que não viste até acabares o atendimento","Largares o cliente atual para atender o recém-chegado","Pedires ao cliente que chegou que espere lá fora"],"c":0,"e":"Se já estás a atender, reconhece quem chega e indica como será prestado o apoio. Avalia a urgência e coordena prioridades com os colegas.","s":5},{"p":"O que quer dizer «Don’t chase. Attract.»?","o":["Uma presença disponível e atenta facilita a interação, sem perseguir nem pressionar","Esperar parado até o cliente fazer a primeira pergunta","Abordar todos os clientes que entram logo à porta","Atrair clientes só com promoções e expositores"],"c":0,"e":"Uma presença disponível e atenta facilita a interação, sem perseguir ou pressionar o cliente.","s":5},{"p":"Na revisão da tua presença em loja, o que diz a keycard sobre as vendas?","o":["As vendas não são a única medida da atitude","As vendas são a única medida da atitude","As vendas não contam para avaliar a atitude","Só conta a atitude dos dias em que vendes mais"],"c":0,"e":"Revê momentos de distração, pede feedback sobre a tua disponibilidade e identifica melhorias. As vendas não são a única medida da atitude.","s":5},{"p":"Que característica tem a presença ativa, por oposição à passiva?","o":["Reconhecimento imediato e iniciativa","Reação tardia ao cliente","Atenção dispersa","Pouca disponibilidade"],"c":0,"e":"Presença ativa: atenção ao espaço e às pessoas, disponibilidade visível, reconhecimento imediato, iniciativa e colaboração.","s":5},{"p":"Comunicar com confiança passa por…","o":["Adaptar o tom, o ritmo e o volume ao contexto","Falar sempre depressa para transmitir segurança","Usar o mesmo discurso com todos os clientes","Falar mais alto para mostrar entusiasmo"],"c":0,"e":"Usa uma comunicação clara, positiva e orientada ao cliente, adaptando tom, ritmo e volume ao contexto.","s":7},{"p":"Escutar para compreender: o cliente faz uma pausa a meio da frase. O que fazes?","o":["Respeitas a pausa e deixas o cliente concluir","Completas a frase por ele para ganhar tempo","Aproveitas para apresentar logo o produto","Mudas de assunto para evitar o silêncio"],"c":0,"e":"Deixa o cliente concluir, respeita pausas e acompanha o seu ritmo. Mostra interesse genuíno e confirma o que o cliente diz.","s":7},{"p":"Tiveste um atendimento difícil e vem aí outro cliente. O que sugere a keycard?","o":["Reconheceres a tua reação e recentrares a atenção no próximo cliente","Ignorares o que sentiste e seguires em piloto automático","Contares o sucedido ao próximo cliente para desabafar","Passares o cliente seguinte a um colega"],"c":0,"e":"Atitude que cria ligação: após um atendimento difícil, reconhece a tua reação e recentra a atenção no próximo cliente.","s":7},{"p":"Quando a marca ou o conceito muda, o que deve manter-se?","o":["A experiência diferenciadora: energia, relação e atenção ao cliente","A mesma linguagem, igual para todas as marcas","Só a atenção aos clientes de maior valor","O mesmo discurso decorado em todos os conceitos"],"c":0,"e":"A marca muda, o conceito muda, a linguagem adapta-se, mas a energia, a relação e a atenção ao cliente continuam a fazer a diferença.","s":9}]}};
 const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const le = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const vistos = id => new Set(le('hub-vistos-' + id, []));
@@ -2482,6 +2498,14 @@ const cartoesHub = () => `
     <div><h3>Paul &amp; Shark · The Specialist Journey</h3>
       <p>4 módulos · 30 horas · sebenta e testes · média mínima 80%</p>
       <div class="ctrls"><button class="chip" data-go="paul-shark">Abrir o curso</button></div></div>
+  </div>
+  ${cartaoAcademia()}`;
+const cartaoAcademia = () => `
+  <div class="panel hubcard">
+    <img src="${CURSOS.a5.dir}capa.webp" alt="Commercial Intelligence Academy" data-go="academia">
+    <div><span class="selo">Álbum 05 · alimenta o TekScore</span><h3>Commercial Intelligence Academy</h3>
+      <p>E-learning individual com os keycards do Álbum 05: 7 percursos, reflexão em cada aula. É daqui que saem as perguntas dos Kahoot.</p>
+      <div class="ctrls"><button class="chip" data-go="academia">Abrir o álbum</button></div></div>
   </div>`;
 const cartaoHub = () => `<div class="sec">
   <div class="hubhero"><span class="e">Academia Gateleven · Learning Hub</span>
@@ -2492,14 +2516,16 @@ const cartaoHub = () => `<div class="sec">
 VIEWS.hub = () => `<p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
 <p class="lede">Escolhe o módulo que queres estudar.</p>${cartoesHub()}`;
 
+const melhorQuiz = k => { const m = le('hub-quiz-' + k, null); return m === null ? '' : ' · melhor ' + m + '/' + QUIZZES[k].perguntas.length; };
 function temasHtml(id) {
   const c = CURSOS[id], v = vistos(id);
-  return `<div class="temas">${c.temas.map(t => {
+  return `<div class="temas">${c.temas.map((t, i) => {
     const total = t[2] - t[1] + 1;
     let n = 0; for (let i = t[1]; i <= t[2]; i++) if (v.has(i)) n++;
     return `<div class="tema"><b>${esc(t[0])}${n === total ? ' ✓' : ''}</b><small>${esc(t[3])}</small>
       <div class="barra"><i style="width:${Math.round(n / total * 100)}%"></i></div><small>${n} de ${total} slides vistos</small>
       <div class="ctrls"><button class="chip" data-go="${c.vista}/${t[1]}">Estudar</button>
+      ${QUIZZES[id + '-' + i] ? `<button class="chip" data-go="quiz/${id}-${i}">Treinar${melhorQuiz(id + '-' + i)}</button>` : ''}
       ${t[4] ? `<a class="chip" href="${t[4]}" target="_blank" rel="noopener">Fazer teste · ${t[5]}</a>` : ''}</div></div>`;
   }).join('')}</div>`;
 }
@@ -2523,6 +2549,13 @@ VIEWS.five = () => `
 </div>
 ${testesFive()}
 <div class="sec"><div class="sec-h"><h2>Temas</h2></div>${temasHtml('five')}</div>`;
+
+VIEWS.academia = () => `
+<p class="eyebrow">Learning Hub · Álbum 05</p><h1>Commercial Intelligence Academy</h1>
+<p class="lede">E-learning individual. Escolhe um percurso, lê cada keycard ao teu ritmo e responde primeiro à pergunta de reflexão. Estes conteúdos alimentam os Kahoot do TekScore. Sem avaliação formal.</p>
+<div class="panel"><div class="ctrls"><button class="chip" data-go="ver-a5/1">Começar</button>${retomar('a5')}
+  <button class="chip" data-go="ver-a5/2">Escolher percurso</button></div></div>
+<div class="sec"><div class="sec-h"><h2>Percursos</h2></div>${temasHtml('a5')}</div>`;
 
 VIEWS['paul-shark'] = () => `
 <p class="eyebrow">Paul &amp; Shark · FW26</p><h1>The Specialist Journey</h1>
@@ -2587,7 +2620,7 @@ const leitor = id => arg => {
   };
   return `
 <p class="eyebrow">Learning Hub · ${esc(c.antetitulo)}</p>
-<div class="ctrls" style="margin-bottom:10px"><button class="chip" data-go="${id === 'ps' ? 'paul-shark' : 'five'}">Índice do curso</button></div>
+<div class="ctrls" style="margin-bottom:10px"><button class="chip" data-go="${c.indice || (id === 'ps' ? 'paul-shark' : 'five')}">Índice do curso</button></div>
 <div class="leitor" id="leitor">
   <div class="janela" id="janela"><div class="palco" id="palco"></div></div>
   <div class="lbar"><button type="button" id="lant" aria-label="Slide anterior">‹</button><span id="lnum"></span>
@@ -2596,7 +2629,50 @@ const leitor = id => arg => {
 <p class="rodar">Para ler melhor, toca em «Ecrã inteiro», vira o telemóvel e usa o «Zoom».</p>`;
 };
 VIEWS['ver-five'] = leitor('five');
+
+VIEWS.quiz = k => {
+  const q = QUIZZES[k];
+  if (!q) return '<p class="lede">Quiz não encontrado.</p>';
+  const id = k.split('-')[0], c = CURSOS[id], N = q.perguntas.length;
+  let i = 0, certas = 0;
+  window.__depois = () => {
+    const v = document.getElementById('quizbox');
+    const baralha = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const mostra = () => {
+      if (i >= N) {
+        const m = le('hub-quiz-' + k, null); if (m === null || certas > m) guarda('hub-quiz-' + k, certas);
+        v.innerHTML = `<div class="panel"><h2>${certas} de ${N}</h2>
+          <p>${certas === N ? 'Perfeito. Já podes ir ao Kahoot com confiança.' : certas >= N * 0.8 ? 'Muito bem. Revê só os pontos que falharam.' : 'Revê o percurso e tenta outra vez. O treino não tem limite.'}</p>
+          <div class="ctrls"><button class="chip" id="qrep">Repetir</button><button class="chip" data-go="${c.indice}">Voltar ao percurso</button>
+          <button class="chip" data-go="${c.vista}/${c.temas[+k.split('-')[1]][1]}">Rever os keycards</button></div></div>`;
+        document.getElementById('qrep').onclick = () => { i = 0; certas = 0; mostra(); };
+        v.querySelectorAll('[data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
+        return;
+      }
+      const p = q.perguntas[i], ops = baralha(p.o.map((t, j) => ({ t, ok: j === p.c })));
+      v.innerHTML = `<div class="panel"><div class="barra"><i style="width:${Math.round(i / N * 100)}%"></i></div>
+        <small>Pergunta ${i + 1} de ${N}</small><h3 style="margin:8px 0 14px">${esc(p.p)}</h3>
+        <div class="qops">${ops.map((o, j) => `<button type="button" class="qop" data-j="${j}">${esc(o.t)}</button>`).join('')}</div>
+        <div id="qfb"></div></div>`;
+      v.querySelectorAll('.qop').forEach(b => b.onclick = () => {
+        const o = ops[+b.dataset.j];
+        v.querySelectorAll('.qop').forEach((x, j) => { x.disabled = true; if (ops[j].ok) x.classList.add('certa'); });
+        if (!o.ok) b.classList.add('errada'); else certas++;
+        document.getElementById('qfb').innerHTML = `<p class="qexp"><b>${o.ok ? 'Certo.' : 'Não é essa.'}</b> ${esc(p.e)}</p>
+          <div class="ctrls"><button class="chip" id="qseg">${i + 1 < N ? 'Seguinte' : 'Ver resultado'}</button>
+          <button class="chip" data-go="${c.vista}/${p.s}">Rever o keycard</button></div>`;
+        document.getElementById('qseg').onclick = () => { i++; mostra(); };
+        document.querySelectorAll('#qfb [data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
+      });
+    };
+    mostra();
+  };
+  return `<p class="eyebrow">Treino · ${esc(c.nome)}</p><h1>${esc(q.titulo)}</h1>
+<p class="lede">Perguntas de treino com as respostas explicadas. Não contam para o TekScore e o resultado fica só neste aparelho.</p>
+<div id="quizbox"></div>`;
+};
 VIEWS['ver-ps'] = leitor('ps');
+VIEWS['ver-a5'] = leitor('a5');
 document.addEventListener('keydown', e => {
   if (!document.getElementById('palco') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight') mostraSlide(paginaAtual + 1);
