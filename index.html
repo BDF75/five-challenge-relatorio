@@ -458,6 +458,35 @@ tr.tarja span{display:block;padding:11px 12px;border-radius:10px;background:#3A4
 .hubhero h2{margin:10px 0 8px;font-size:clamp(30px,6vw,54px);line-height:1.05;font-weight:800;color:#fff}
 .hubhero h2 em{font-style:normal;color:#E8C27E}
 .hubhero p{margin:14px 0 0;font-size:15px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;color:#D6DDEC}
+.hbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:22px 0 0;padding:13px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#F0CD8C,#D9A866);color:#16233a;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(217,168,102,.35);transition:transform .15s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn b{font-size:16px}.hbtn small{font-size:12px;opacity:.75}
+.hstats{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.hstats div{display:flex;flex-direction:column;align-items:center}
+.hstats b{font-size:clamp(22px,4vw,30px);color:#E8C27E;font-weight:800;line-height:1}
+.hstats span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#D6DDEC;margin-top:5px}
+.hcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.hc{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.85);border-top:4px solid var(--ac);cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.hc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(22,35,58,.16)}
+.hc.c-five{--ac:#D9A866}.hc.c-ps{--ac:#2F5D8A}.hc.c-a5{--ac:#1F8A8A}
+.hci{position:relative;aspect-ratio:16/9;background:#101F3F}
+.hci img{width:100%;height:100%;object-fit:contain;display:block}
+.hci .selo{position:absolute;left:12px;top:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.hcb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hcb h3{margin:0;font-size:18px}.hcb p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.hcm{display:flex;gap:8px;flex-wrap:wrap}
+.hcm span{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(22,35,58,.07);color:var(--navy)}
+.hc .barra{margin:2px 0 0}
+.hc .barra i{background:var(--ac)}
+.hc small{color:var(--muted);font-size:12px}
+.hc .chip.pri{align-self:flex-start;margin-top:4px;background:var(--navy);color:#fff;border-color:var(--navy)}
+.medalhas{margin-top:16px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.mh h3{margin:0;font-size:18px}.mh span{font-size:13px;font-weight:700;color:#8A5A1E}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.md{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:14px 8px;border-radius:14px;background:rgba(22,35,58,.04);filter:grayscale(1);opacity:.55}
+.md i{font-style:normal;font-size:28px}.md b{font-size:13px}.md small{font-size:11px;color:var(--muted)}
+.md.on{filter:none;opacity:1;background:linear-gradient(160deg,#FBF1DC,#F1E1BF);box-shadow:0 6px 16px rgba(217,168,102,.28)}
+.mn{margin:12px 0 0;font-size:12px;color:var(--muted)}
 .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#F1E6D3;color:#8A5A1E;margin-bottom:8px}
 .temas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tema{background:var(--card,#fff);border:1px solid rgba(20,38,79,.12);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -2559,35 +2588,74 @@ const vistos = id => new Set(le('hub-vistos-' + id, []));
 const ultimo = id => le('hub-ultimo-' + id, 1);
 const imgCurso = (c, n) => c.dir + String(n).padStart(2, '0') + '.webp';
 
-const cartoesHub = () => `
-  <div class="panel hubcard destaque">
-    <img src="${CURSOS.five.dir}capa2.webp" alt="We are FIVE" data-go="five">
-    <div><span class="selo">Em destaque · prepara os Kahoot</span><h3>FIVE · Sales Experience Model</h3>
-      <p>First Class G11. O nosso modelo comercial: Welcome, Engage &amp; Discover, Show, Trade, Close.</p>
-      <div class="ctrls"><button class="chip" data-go="five">Abrir o módulo FIVE</button></div></div>
-  </div>
-  <div class="panel hubcard">
-    <img src="${CURSOS.ps.dir}capa.webp" alt="The Specialist Journey" data-go="paul-shark">
-    <div><h3>Paul &amp; Shark · The Specialist Journey</h3>
-      <p>4 módulos · 30 horas · sebenta e testes · média mínima 80%</p>
-      <div class="ctrls"><button class="chip" data-go="paul-shark">Abrir o curso</button></div></div>
-  </div>
-  ${cartaoAcademia()}`;
-const cartaoAcademia = () => `
-  <div class="panel hubcard">
-    <img src="${CURSOS.a5.dir}capa.webp" alt="Commercial Intelligence Academy" data-go="academia">
-    <div><span class="selo">Álbum 05 · alimenta o TekScore</span><h3>Commercial Intelligence Academy</h3>
-      <p>E-learning individual com os keycards do Álbum 05: 7 percursos, reflexão em cada aula. É daqui que saem as perguntas dos Kahoot.</p>
-      <div class="ctrls"><button class="chip" data-go="academia">Abrir o álbum</button></div></div>
-  </div>`;
-const cartaoHub = () => `<div class="sec">
+const CURTO = { five: 'FIVE', ps: 'Paul & Shark', a5: 'Álbum 05' };
+const HUBINFO = id => {
+  const c = CURSOS[id], v = vistos(id);
+  let total = 0, feitos = 0;
+  c.temas.forEach(t => { for (let i = t[1]; i <= t[2]; i++) { total++; if (v.has(i)) feitos++; } });
+  const ks = Object.keys(QUIZZES).filter(k => k.startsWith(id + '-'));
+  const feitosQ = ks.filter(k => le('hub-quiz-' + k, null) !== null).length;
+  return { total, feitos, pct: total ? Math.round(feitos / total * 100) : 0, nq: ks.length, feitosQ, nt: c.temas.length };
+};
+const hubStats = () => {
+  const ks = Object.keys(QUIZZES);
+  const perg = ks.reduce((a, k) => a + QUIZZES[k].perguntas.length, 0);
+  return [[Object.keys(CURSOS).length, 'percursos'], [ks.length, 'quizzes de treino'], [perg, 'perguntas']]
+    .map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+};
+const hubRetoma = () => {
+  const r = le('hub-quando', null);
+  if (r && CURSOS[r.id]) {
+    const i = HUBINFO(r.id);
+    return { txt: 'Continuar de onde ficaste', sub: CURTO[r.id] + ' · ' + i.pct + '% concluído', go: CURSOS[r.id].vista + '/' + r.n };
+  }
+  return { txt: 'Começar pelo FIVE', sub: 'O melhor ponto de partida', go: 'ver-five/1' };
+};
+const cartaoCurso = (id, go, cls, img, titulo, desc, selo, unidade) => {
+  const i = HUBINFO(id);
+  return `<article class="hc ${cls}" data-go="${go}">
+    <div class="hci"><img src="${img}" alt="${esc(titulo)}" loading="lazy">${selo ? `<span class="selo">${selo}</span>` : ''}</div>
+    <div class="hcb"><h3>${titulo}</h3><p>${desc}</p>
+      <div class="hcm"><span>${i.nt} ${unidade}</span><span>${i.nq} quizzes</span></div>
+      <div class="barra"><i style="width:${i.pct}%"></i></div>
+      <small>${i.feitos ? i.pct + '% concluído · ' + i.feitosQ + ' de ' + i.nq + ' quizzes feitos' : 'Ainda não começaste'}</small>
+      <button class="chip pri" data-go="${go}">${i.feitos ? 'Continuar' : 'Começar'}</button></div>
+  </article>`;
+};
+const hubMedalhas = () => {
+  const infos = Object.keys(CURSOS).map(id => [id, HUBINFO(id)]);
+  const ks = Object.keys(QUIZZES);
+  const perfeitos = ks.filter(k => le('hub-quiz-' + k, -1) === QUIZZES[k].perguntas.length).length;
+  const feitos = ks.filter(k => le('hub-quiz-' + k, null) !== null).length;
+  const algum = infos.some(x => x[1].feitos > 0);
+  const M = [
+    ['🧭', 'Explorador', 'Abre o teu primeiro slide', algum],
+    ['⭐', 'Primeiro quiz', 'Faz o teu primeiro quiz', feitos > 0],
+    ['🎯', 'Pontaria', 'Acerta tudo num quiz', perfeitos > 0],
+    ...infos.map(([id, i]) => ['🏅', CURTO[id] + ' completo', 'Vê todos os slides do percurso', i.total > 0 && i.feitos >= i.total]),
+    ['🏆', 'Mestre', 'Acerta tudo em 5 quizzes', perfeitos >= 5],
+  ];
+  const n = M.filter(m => m[3]).length;
+  return `<div class="panel medalhas"><div class="mh"><h3>As tuas medalhas</h3><span>${n} de ${M.length}</span></div>
+    <div class="mg">${M.map(m => `<div class="md ${m[3] ? 'on' : ''}" title="${esc(m[2])}"><i>${m[0]}</i><b>${esc(m[1])}</b><small>${m[3] ? 'Conquistada' : esc(m[2])}</small></div>`).join('')}</div>
+    <p class="mn">Ficam guardadas só neste aparelho.</p></div>`;
+};
+const cartoesHub = () => `<div class="hcg">
+  ${cartaoCurso('five', 'five', 'c-five', CURSOS.five.dir + 'capa2.webp', 'FIVE · Sales Experience Model', 'O nosso modelo comercial: Welcome, Engage &amp; Discover, Show, Trade, Close.', 'Em destaque', 'temas')}
+  ${cartaoCurso('ps', 'paul-shark', 'c-ps', CURSOS.ps.dir + 'capa.webp', 'Paul &amp; Shark · The Specialist Journey', '4 módulos, 30 horas, sebenta e testes. Média mínima de 80%.', '', 'módulos')}
+  ${cartaoCurso('a5', 'academia', 'c-a5', CURSOS.a5.dir + 'capa.webp', 'Commercial Intelligence Academy', 'Keycards do Álbum 05, com reflexão em cada aula. Daqui saem as perguntas dos Kahoot.', 'Alimenta o TekScore', 'percursos')}
+</div>`;
+const cartaoHub = () => { const r = hubRetoma(); return `<div class="sec">
   <div class="hubhero"><span class="e">Academia Gateleven · Learning Hub</span>
     <h2>Learn. Compete. <em>Grow.</em></h2>
-    <p lang="en">The Detail is You</p></div>
+    <p lang="en">The Detail is You</p>
+    <button class="hbtn" data-go="${r.go}"><b>${r.txt}</b><small>${r.sub}</small></button>
+    <div class="hstats">${hubStats()}</div></div>
   ${cartoesHub()}
-</div>`;
+  ${hubMedalhas()}
+</div>`; };
 VIEWS.hub = () => `<div class="pghero"><p class="eyebrow">Academia Gateleven</p><h1>Learning Hub</h1>
-<p class="lede">Escolhe o módulo que queres estudar.</p></div>${cartoesHub()}`;
+<p class="lede">Escolhe o módulo que queres estudar.</p></div>${cartoesHub()}${hubMedalhas()}`;
 
 const mini = (c, n) => c.dir + 't/' + String(n).padStart(2, '0') + '.webp';
 const melhorQuiz = k => { const m = le('hub-quiz-' + k, null); return m === null ? '' : ' · melhor ' + m + '/' + QUIZZES[k].perguntas.length; };
@@ -2663,7 +2731,7 @@ function mostraSlide(n) {
   document.getElementById('lseg').disabled = n === total;
   [n + 1, n - 1].forEach(i => { if (i >= 1 && i <= total) new Image().src = imgCurso(c, i); });
   history.replaceState(null, '', '#' + c.vista + '/' + n);
-  const v = vistos(CUR); v.add(n); guarda('hub-vistos-' + CUR, [...v]); guarda('hub-ultimo-' + CUR, n);
+  const v = vistos(CUR); v.add(n); guarda('hub-vistos-' + CUR, [...v]); guarda('hub-ultimo-' + CUR, n); guarda('hub-quando', { id: CUR, n: n, t: Date.now() });
 }
 function ecraCheio(sim) {
   const l = document.getElementById('leitor');
