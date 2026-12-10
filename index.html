@@ -597,7 +597,7 @@ body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
 .qth{display:block;position:relative;margin:4px 0 12px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;max-width:360px}
 .qth img{display:block;width:100%;border-radius:12px;border:2px solid rgba(22,35,58,.15)}
 .qth span{position:absolute;left:8px;bottom:8px;background:rgba(10,20,43,.85);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
-.mpn-go{margin-left:auto}
+.mpn-go{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.mpn-sim{background:var(--navy);color:#fff;border-color:var(--navy)}
 .mpn-chs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
 .mpn-chs::-webkit-scrollbar,.mpn-pista::-webkit-scrollbar{display:none}
 .mpn-ch{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:600;color:#55606f;cursor:pointer;white-space:nowrap}
@@ -1224,7 +1224,7 @@ function miniPainel(onde) {
   window.__mpnInit = () => { mpnContar(document.getElementById('mpnRaiz')); mpnPontos(); };
   setTimeout(() => { if (window.__mpnInit) window.__mpnInit(); }, 0);
   return `<div class="sec mpn" id="mpnRaiz">
-  <div class="sec-h"><h2>Em resumo</h2><span class="hint mpn-q">${g.n} colaboradores</span>${leve ? '' : '<button type="button" class="chip mpn-go" data-go="analytical">Analytical →</button>'}</div>
+  <div class="sec-h"><h2>Em resumo</h2><span class="hint mpn-q">${g.n} colaboradores</span>${leve ? '' : '<span class="mpn-go">' + (DS ? '<button type="button" class="chip mpn-sim" data-go="simulador">Simulador 2.ª edição</button> ' : '') + '<button type="button" class="chip" data-go="analytical">Analytical →</button></span>'}</div>
   <div class="mpn-chs">${DP.grupos.map((x, i) => `<button type="button" class="mpn-ch${i ? '' : ' on'}" data-g="${esc(x.id)}" onclick="mpnPintar(this.dataset.g)">${esc(x.id === 'TODAS' ? 'Todas' : x.id)}</button>`).join('')}</div>
   <div class="mpn-pista">${mpnCartoes(g)}</div>
   <div class="mpn-pts"></div>
@@ -1245,7 +1245,7 @@ VIEWS.painel = () => `
   ${T.pontuam} colaboradores, ${T.equipas} equipas, ${eur(T.premios)} em prémios.</p>
   <div class="edicoes">
     <button class="ed on" data-go="painel"><span class="t">1.ª edição</span><span class="s">3.º trimestre 2026 · aberta</span></button>
-    <span class="ed off"><span class="t">2.ª edição</span><span class="s">Coming soon</span></span>
+    ${DS && podeVer('analytical') ? '<button class="ed" data-go="simulador"><span class="t">2.ª edição</span><span class="s">Simulador · abrir</span></button>' : '<span class="ed off"><span class="t">2.ª edição</span><span class="s">Coming soon</span></span>'}
   </div>
 </div>
 <div class="vidros"><span></span><span></span><span></span></div>
@@ -1269,7 +1269,7 @@ ${miniPainel('topo')}
     ${app('vendas', 'i-amber', 'vendas', 'Vendas e desvios', 'mês a mês')}
     ${app('teamscore', 'i-teal', 'alvo', 'TeamScore')}
     ${app('analytical', 'i-purple', 'lupa', 'Analytical')}
-    ${DS && podeVer('analytical') ? `<button class="app" data-go="simulador"><span class="ic i-amber"><svg viewBox="0 0 24 24">${IC.alvo}</svg></span><span>Simulador<small>2.ª edição · fictício</small></span></button>` : ''}
+    ${DS && podeVer('analytical') ? `<button class="app" data-go="simulador"><span class="ic i-amber"><svg viewBox="0 0 24 24">${IC.alvo}</svg></span><span>Simulador 2.ª edição<small>dados fictícios</small></span></button>` : ''}
     ${app('financeiro', 'i-red', 'euro', 'Financeiro e RH', 'pagamentos')}
     ${app('ajuda', 'i-blue', 'lupa', 'Perguntas e respostas', 'regulamento e dúvidas')}
   </div></div>
