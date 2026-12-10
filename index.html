@@ -655,7 +655,7 @@ body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
 @media (max-width:420px){.sim-m{width:56px}.sim-i small{font-size:10.5px}}
 @media (max-width:600px){.sim-st{grid-template-columns:repeat(3,1fr);gap:8px}.sim-t{padding:12px 12px;border-radius:18px}.sim-t b{font-size:22px}.sim-t u{font-size:14px}.sim-t span{font-size:10.5px;line-height:1.25}.sim-t small{font-size:10.5px}}
 .sim-wb{display:flex;height:12px;border-radius:7px;overflow:hidden;gap:2px}.sim-wb i{display:block}.sim-pw{display:flex;flex-wrap:wrap;gap:4px 14px}.sim-pw span{display:flex;align-items:center;gap:5px}.sim-pw i{width:9px;height:9px;border-radius:3px;display:inline-block}.sim-bar{display:block;height:5px;border-radius:3px;background:rgba(22,35,58,.08);margin-top:6px;overflow:hidden}.sim-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#e9d28a);border-radius:3px}.sim-m{width:60px}
-</style>
+.sim-seg{margin-bottom:10px}.ed.novo{position:relative;background:linear-gradient(145deg,#1b2d4a,#0f1a2e)!important;border-color:#c9a227!important;box-shadow:0 10px 26px rgba(15,26,46,.35),0 0 0 3px rgba(201,162,39,.25)!important;animation:edpulse 2.4s ease-in-out infinite}.ed.novo .t{color:#fff!important}.ed.novo .s{color:#e9d28a!important}.ed.novo .nv{position:absolute;top:-9px;right:12px;background:#c9a227;color:#16233a;font-size:10px;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:3px 9px}@keyframes edpulse{50%{box-shadow:0 10px 26px rgba(15,26,46,.35),0 0 0 8px rgba(201,162,39,.10)}}@media (prefers-reduced-motion:reduce){.ed.novo{animation:none}}</style>
 </head>
 <body>
 <div class="top"><div class="top-in">
@@ -1096,7 +1096,7 @@ function barraDesvio(lab, pctv, ok, extra) {
 
 /* ===== Simulador 2.ª edição: pessoas fictícias, dois métodos de normalização lado a lado ===== */
 let DS = null;
-const SIM = {api: 20, grupo: null, faixas: null};
+const SIM = {api: 20, grupo: null, faixas: null, vista: matchMedia('(max-width:720px)').matches ? 'cartoes' : 'quadro'};
 const SIMK = ['ctz', 'tek', 'api', 'upt', 'tm'], SIMR = {ctz: '%CTZ', tek: 'TekScore', api: 'API Score', upt: 'UPT', tm: 'TM'};
 function simPesos() {
   const b = DS.pesos, soma = 100 - b.api, f = (100 - SIM.api) / soma, p = {};
@@ -1123,6 +1123,15 @@ function simLista() {
   }).join('');
 }
 const SIMG = () => DS.grupos.find(x => x.id === SIM.grupo);
+const simPts = (x, k) => { const [lo, hi] = SIM.faixas[k]; return 100 * Math.min(1, Math.max(0, (x[k] - lo) / (hi - lo))); };
+const simVal = (x, k) => k === 'ctz' || k === 'tek' ? nf(x[k], 0) + '%' : k === 'api' ? nf(x[k], 1) : k === 'upt' ? nf(x[k], 2) : nf(x[k], 0) + ' €';
+function simQuadro() {
+  const g = SIMG(), F = simFixa(g), rF = simPos(g, F), p = simPesos();
+  const rk = {}; SIMK.forEach(k => { const o = [...g.pessoas].sort((a, b) => b[k] - a[k]); rk[k] = {}; o.forEach((x, i) => rk[k][x.n] = i + 1); });
+  const linhas = [...g.pessoas].sort((a, b) => rF[a.n] - rF[b.n]).map(x => `<tr><td class="l nm"><span>${esc(x.n)}</span><small>Sales Assistant</small></td>${SIMK.map(k => `<td><span class="cell" style="background:${corCelula(50 + 50 * (g.pessoas.length > 1 ? (g.pessoas.length - rk[k][x.n]) / (g.pessoas.length - 1) : 1))}"><b>${simVal(x, k)}</b><i><span class="rk">${rk[k][x.n]}.º</span>${nf(simPts(x, k), 1)} pts</i></span></td>`).join('')}<td class="ss">${nf(F[x.n], 1)}</td><td class="pos">${rF[x.n]}.º</td></tr>`).join('');
+  return `<div class="panel"><div class="scroll"><table><thead><tr><th class="l">Colaborador</th>${SIMK.map(k => `<th>${SIMR[k]}<span class="w">${nf(p[k], 0)}%</span></th>`).join('')}<th>SalesScore<span class="w n">100%</span></th><th>Posição</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <div class="note">Em cada célula: valor atingido no trimestre e, por baixo, a posição na equipa nesse indicador e os pontos de 0 a 100 na escala do indicador. SalesScore = soma dos pontos de cada indicador multiplicados pelo seu peso.</div></div>`;
+}
 function simCorpo() {
   const p = simPesos(), cor = {ctz: '#c9a227', tek: '#5fd0c5', api: '#e08fb0', upt: '#8aa0ff', tm: '#9fb3d1'};
   return `<div class="sim-ctl">
@@ -1131,12 +1140,14 @@ function simCorpo() {
     <p class="sim-pw">${SIMK.map(k => `<span><i style="background:${cor[k]}"></i>${SIMR[k]} ${nf(p[k], 0)}%</span>`).join('')}</p>
     <details class="sim-fx"><summary>Pisos e tetos da escala</summary><div class="sim-fg">${SIMK.map(k => `<label>${SIMR[k]}<span><input type="number" step="any" data-f="${k}" data-i="0" value="${SIM.faixas[k][0]}"> a <input type="number" step="any" data-f="${k}" data-i="1" value="${SIM.faixas[k][1]}"></span></label>`).join('')}</div><small>Cada indicador vale pelo seu tamanho real entre o piso e o teto, que são iguais para todos e conhecidos antes de a edição começar.</small></details>
   </div>
+  <div class="sim-seg" role="group" aria-label="Vista"><button type="button" data-v="quadro" class="${SIM.vista === 'quadro' ? 'on' : ''}">Quadro da equipa</button><button type="button" data-v="cartoes" class="${SIM.vista === 'cartoes' ? 'on' : ''}">Cartões</button></div>
   <div class="mpn-chs">${DS.grupos.map(g => `<button type="button" class="mpn-ch${g.id === SIM.grupo ? ' on' : ''}" data-g="${esc(g.id)}">${esc(g.id)}</button>`).join('')}</div>
-  <div class="sim-l">${simLista()}</div>`;
+  ${SIM.vista === 'quadro' ? simQuadro() : '<div class="sim-l">' + simLista() + '</div>'}`;
 }
 function simLigar() {
   const raiz = document.getElementById('simCorpo'); if (!raiz) return;
   const pinta = () => { const sc = scrollY; raiz.innerHTML = simCorpo(); simLigar(); scrollTo(0, sc); };
+  raiz.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { SIM.vista = b.dataset.v; pinta(); });
   raiz.querySelectorAll('.mpn-ch').forEach(b => b.onclick = () => { SIM.grupo = b.dataset.g; pinta(); });
   const sl = raiz.querySelector('#simApi'); sl.oninput = () => { document.getElementById('simApiV').textContent = sl.value + '%'; }; sl.onchange = () => { SIM.api = +sl.value; pinta(); };
   raiz.querySelectorAll('[data-f]').forEach(i => i.onchange = () => { const v = parseFloat(i.value); if (!isNaN(v)) { SIM.faixas[i.dataset.f][+i.dataset.i] = v; } pinta(); const d = raiz.querySelector('.sim-fx'); if (d) d.open = true; });
@@ -1245,7 +1256,7 @@ VIEWS.painel = () => `
   ${T.pontuam} colaboradores, ${T.equipas} equipas, ${eur(T.premios)} em prémios.</p>
   <div class="edicoes">
     <button class="ed on" data-go="painel"><span class="t">1.ª edição</span><span class="s">3.º trimestre 2026 · aberta</span></button>
-    ${DS && podeVer('analytical') ? '<button class="ed" data-go="simulador"><span class="t">2.ª edição</span><span class="s">Simulador · abrir</span></button>' : '<span class="ed off"><span class="t">2.ª edição</span><span class="s">Coming soon</span></span>'}
+    ${DS && podeVer('analytical') ? '<button class="ed novo" data-go="simulador"><span class="nv">NOVO</span><span class="t">2.ª edição · Simulador</span><span class="s">Toca para abrir</span></button>' : '<span class="ed off"><span class="t">2.ª edição</span><span class="s">Coming soon</span></span>'}
   </div>
 </div>
 <div class="vidros"><span></span><span></span><span></span></div>
