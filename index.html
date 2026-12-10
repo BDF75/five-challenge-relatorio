@@ -570,7 +570,10 @@ body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
 .qop .l{flex:0 0 28px;height:28px;border-radius:8px;background:#E8EEF8;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .qop.certa .l{background:#2E8B57;color:#fff}.qop.errada .l{background:#C0392B;color:#fff}
 #tabbar{display:none}
+.ajtop{display:none}
 @media (max-width:720px){
+  .ajtop:not([hidden]){display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:8px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.72);color:#55606f;cursor:pointer;padding:0}
+  .ajtop svg{width:20px;height:20px}
   body.logado{padding-bottom:84px}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:var(--vidro);border-top:1px solid rgba(22,35,58,.14);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(22,35,58,.10)}
   body:not(.logado) #tabbar,body:has(#leitor) #tabbar{display:none}
@@ -633,6 +636,7 @@ body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
   <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Home</button>
   <div class="five"><span class="mk">FI<i>V</i>E</span><span class="tg">Learning · Performance · Intelligence</span></div>
   <div class="spacer"></div>
+  <button class="ajtop" id="ajtop" type="button" aria-label="Ajuda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2"/><path d="M12 17h.01"/></svg></button>
   <div class="perfilw" style="position:relative">
     <button class="badge" id="modo" type="button" aria-haspopup="true" aria-expanded="false"></button>
     <div class="perfilmenu" id="perfilmenu" hidden>
@@ -876,6 +880,8 @@ function render() {
 }
 const TABIC = {
   home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  ss: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
+  an: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
   hub: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/>',
   tek: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
   ajuda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2"/><path d="M12 17h.01"/>',
@@ -885,9 +891,14 @@ function barraInferior(v) {
   if (!nav) { nav = document.createElement('nav'); nav.id = 'tabbar'; nav.setAttribute('aria-label', 'Navegação'); document.body.appendChild(nav); }
   document.body.classList.toggle('logado', !!PERFIL);
   if (!PERFIL) { nav.innerHTML = ''; return; }
-  const itens = [['painel', 'Home', 'home', ['painel']], ['hub', 'Learning Hub', 'hub', ['hub', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'ver-dl', 'dialogue', 'quiz', 'edicao2']]];
+  const itens = [['painel', 'Home', 'home', ['painel']], ['hub', 'Learning', 'hub', ['hub', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'ver-dl', 'dialogue', 'quiz', 'edicao2']]];
+  if (podeVer('salesscore')) itens.push(['salesscore', 'SalesScore', 'ss', ['salesscore']]);
+  if (podeVer('analytical')) itens.push(['analytical', 'Analytical', 'an', ['analytical']]);
   if (podeVer('tek')) itens.push(['tek', 'TekScore', 'tek', ['tek', 'tek-testes', 'tek-equipas', 'tek-pessoas', 'tek-evolucao', 'tek-equipa']]);
-  if (podeVer('ajuda')) itens.push(['ajuda', 'Ajuda', 'ajuda', ['ajuda']]);
+  const ajudaNoTopo = podeVer('analytical');
+  if (podeVer('ajuda') && !ajudaNoTopo) itens.push(['ajuda', 'Ajuda', 'ajuda', ['ajuda']]);
+  const aj = document.getElementById('ajtop');
+  if (aj) { aj.hidden = !(PERFIL && podeVer('ajuda') && ajudaNoTopo); aj.onclick = () => ir('ajuda'); }
   nav.innerHTML = itens.map(i => `<button type="button" data-go="${i[0]}" class="${i[3].includes(v) ? 'on' : ''}"><svg viewBox="0 0 24 24">${TABIC[i[2]]}</svg>${i[1]}</button>`).join('');
   nav.querySelectorAll('[data-go]').forEach(el => el.onclick = () => ir(el.dataset.go));
 }
