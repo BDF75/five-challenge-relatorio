@@ -1194,31 +1194,13 @@ function abrePendentes() {
     const u = el.dataset.cifFundo; el.removeAttribute('data-cif-fundo');
     slideAberto(u).then(s => el.style.setProperty('--bg', 'url(' + s + ')')).catch(() => {});
   });
-  document.querySelectorAll('[data-sebenta]:not([data-ok])').forEach(b => { b.dataset.ok = '1'; b.onclick = b.dataset.sebenta === 'abrir' ? abreSebenta : () => guardaSebenta(b); pdfSebenta().catch(() => {}); });
+  document.querySelectorAll('[data-sebenta]:not([data-ok])').forEach(b => { b.dataset.ok = '1'; b.onclick = abreSebenta; });
 }
 /* ---------- sebenta Paul & Shark: lê-se dentro da app, página a página (o iPhone não abre um PDF decifrado noutro separador) ---------- */
-const SEBENTA = { dir: 'learning-hub/paul-shark/', paginas: 13, ficheiro: 'Paul e Shark Sebenta de Estudo.pdf' };
-let sebentaPdf = null;
-function pdfSebenta() {
-  if (!sebentaPdf) {
-    sebentaPdf = slideAberto(SEBENTA.dir + 'sebenta.bin', 'application/pdf').then(u => fetch(u)).then(r => r.blob()).then(b => new File([b], SEBENTA.ficheiro, {type: 'application/pdf'}));
-    sebentaPdf.catch(() => { sebentaPdf = null; });
-  }
-  return sebentaPdf;
-}
-async function guardaSebenta(b) {
-  const texto = b.dataset.txt || (b.dataset.txt = b.textContent);
-  try {
-    b.textContent = 'A preparar…';
-    const f = await pdfSebenta();
-    if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [f]})) await navigator.share({files: [f]});
-    else { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = SEBENTA.ficheiro; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
-    b.textContent = texto;
-  } catch (e) { b.textContent = e && e.name === 'AbortError' ? texto : e && e.name === 'NotAllowedError' ? 'Pronta. Toca outra vez' : 'Não deu. Tenta outra vez'; }
-}
+const SEBENTA = { dir: 'learning-hub/paul-shark/', paginas: 13 };
 function abreSebenta() {
   const ov = document.createElement('div'); ov.className = 'sebov';
-  ov.innerHTML = `<div class="sebtop"><b>Sebenta</b><button type="button" data-sebenta="guardar">Guardar PDF</button><button type="button" class="sebx">Fechar</button></div>
+  ov.innerHTML = `<div class="sebtop"><b>Sebenta</b><button type="button" class="sebx">Fechar</button></div>
     <div class="sebpg">${Array.from({length: SEBENTA.paginas}, (_, i) => `<img ${fonte(SEBENTA.dir + 'sebenta/' + String(i + 1).padStart(2, '0') + '.bin')} alt="Página ${i + 1} de ${SEBENTA.paginas}">`).join('')}</div>`;
   const fecha = () => { ov.remove(); document.body.style.overflow = ''; removeEventListener('hashchange', fecha); document.removeEventListener('keydown', tecla); };
   const tecla = e => { if (e.key === 'Escape') fecha(); };
@@ -1234,7 +1216,7 @@ function abreSobre() {
   const ov = document.createElement('div'); ov.className = 'sobov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Sobre a FIVE');
   ov.innerHTML = `<div class="sobtop"><b>Gateleven</b><button type="button">Fechar</button></div><div class="sobpg">
     <h1>A FIVE é um módulo da G11 Connected</h1>
-    <p>A FIVE junta aprendizagem, desempenho e conhecimento comercial. Faz parte da G11 Connected, um ecossistema interno criado na área de Formação e Desenvolvimento da Gateleven.</p>
+    <p>A FIVE junta aprendizagem, desempenho e conhecimento comercial. Faz parte da G11 Connected, o ecossistema interno da Gateleven.</p>
     ${ASSINATURA}</div>`;
   const antes = document.activeElement;
   const fecha = () => { ov.remove(); document.body.style.overflow = ''; removeEventListener('hashchange', fecha); document.removeEventListener('keydown', tecla); if (antes) antes.focus({preventScroll: true}); };
@@ -4008,7 +3990,6 @@ VIEWS['paul-shark'] = () => `
   <button class="chip pri" data-go="ver-ps/1">Começar</button>${retomar('ps')}
   <button class="chip" data-go="ver-ps/63">Glossário técnico</button>
   <button type="button" class="chip" data-sebenta="abrir">Abrir a sebenta</button>
-  <button type="button" class="chip" data-sebenta="guardar">Descarregar a sebenta</button>
 </div></div>
 <div class="sec"><div class="sec-h"><h2>Módulos</h2><span class="hint">média final mínima 80%</span></div>${temasHtml('ps')}</div>`;
 
