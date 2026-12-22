@@ -1,9 +1,27 @@
 <!doctype html>
+<!--
+  GATELEVEN
+  FIVE · Part of the G11 Connected Universe
+  Criado e desenvolvido por Bruno Fonseca · 2026
+  Uso exclusivamente interno · Gateleven. Não partilhar.
+-->
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIVE · Gateleven</title>
+<title>Gateleven · FIVE, módulo da G11 Connected</title>
+<meta name="description" content="Uso interno.">
+<meta name="author" content="Bruno Fonseca, Gateleven">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="Gateleven · G11 Connected">
+<meta property="og:title" content="FIVE · Part of the G11 Connected Universe">
+<meta property="og:description" content="Uso interno.">
+<meta property="og:url" content="https://bdf75.github.io/five-challenge-relatorio/">
+<meta property="og:image" content="https://bdf75.github.io/five-challenge-relatorio/app/partilha.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="app/manifest.webmanifest">
 <meta name="theme-color" content="#16233a">
 <meta name="robots" content="noindex,nofollow">
@@ -59,6 +77,20 @@ a{color:inherit}
 .five .tg{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);
   border-left:1px solid var(--line);padding-left:11px}
 @media (max-width:560px){.five .tg{display:none}}
+/* ---------- pertença à G11 Connected ---------- */
+.five .mkw{display:flex;flex-direction:column;gap:3px;margin:-7px 0}
+.five .g11m{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#80610f;white-space:nowrap}
+.entrada .g11u{margin:3px 0 0;font-size:15px;line-height:20px;color:#43536c}.g11u b{font-weight:700;color:#80610f}
+.entrada .vidros{height:87px}.entrada .assin .g11a{display:none}@media (max-width:640px){.entrada .vidros{height:51px}}
+.assin .g11a{margin:0 0 10px;font-size:13px;color:#43536c}.assin .g11a b{display:inline;font-weight:700;color:var(--navy)}
+.assin .g11i{margin-top:8px;font-size:12px;color:#43536c}
+.assin button{min-height:44px;padding:0 10px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sobov{position:fixed;inset:0;z-index:220;overflow:auto;background:linear-gradient(162deg,#f1f6fc,#d9e5f3);color:var(--ink)}
+.sobtop{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 20px 8px;background:var(--navy);color:#fff}
+.sobtop button{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sobpg{max-width:620px;margin:0 auto;padding:28px 20px 60px}
+.sobpg h1{margin:0 0 10px;font-size:30px;line-height:1.12}.sobpg h2{margin:26px 0 4px;font-size:17px}.sobpg p{margin:0;font-size:16px;line-height:1.55;color:#3f4d63}
+.sobpg .assin{margin-top:40px}.sobpg .assin button{display:none}
 
 .badge{font:inherit;cursor:pointer;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);
   border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);backdrop-filter:var(--vidro);
@@ -962,7 +994,7 @@ html{overflow-x:clip}
 <body>
 <div class="top"><div class="top-in">
   <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Home</button>
-  <div class="five"><span class="mk">FI<i>V</i>E</span><span class="tg">Learning · Performance · Intelligence</span></div>
+  <div class="five"><span class="mkw"><span class="mk">FI<i>V</i>E</span><span class="g11m">G11 Connected</span></span><span class="tg">Learning · Performance · Intelligence</span></div>
   <div class="spacer"></div>
   <button class="ajtop" id="ajtop" type="button" aria-label="Ajuda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2"/><path d="M12 17h.01"/></svg></button>
   <div class="perfilw" style="position:relative">
@@ -1004,7 +1036,7 @@ html{overflow-x:clip}
 <script>
 const KEYCARDS = JSON.parse(document.getElementById('kcdata').textContent || '{"grupos":[],"cartoes":[],"destaque":[]}');
 const LI = JSON.parse(document.getElementById('lidata').textContent || '{}');
-const ASSINATURA = `<div class="assin"><strong>Gateleven</strong><small>Criado e desenvolvido por <b>Bruno Fonseca</b></small><em>Head of People &amp; Performance</em><span>Empowered by ElevAI · 2026</span></div>`;
+const ASSINATURA = `<div class="assin"><strong>Gateleven</strong><span class="g11a" lang="en">FIVE · Part of the <b>G11 Connected</b> Universe</span><small>Criado e desenvolvido por <b>Bruno Fonseca</b></small><em>Head of People &amp; Performance</em><span>Empowered by ElevAI · 2026</span><span class="g11i">Uso exclusivamente interno · Gateleven. Não partilhar.</span><button type="button" data-sobre>Sobre a FIVE</button></div>`;
 const FAQ = JSON.parse(document.getElementById('faqdata').textContent || '[]');
 let TESTES_MESES = [];
 </script>
@@ -1197,6 +1229,22 @@ function abreSebenta() {
 }
 new MutationObserver(abrePendentes).observe(document.documentElement, {childList: true, subtree: true});
 
+/* Sobre a FIVE: abre com e sem palavra-passe */
+function abreSobre() {
+  const ov = document.createElement('div'); ov.className = 'sobov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Sobre a FIVE');
+  ov.innerHTML = `<div class="sobtop"><b>Gateleven</b><button type="button">Fechar</button></div><div class="sobpg">
+    <h1>A FIVE é um módulo da G11 Connected</h1>
+    <p>A FIVE junta aprendizagem, desempenho e conhecimento comercial. Faz parte da G11 Connected, um ecossistema interno criado na área de Formação e Desenvolvimento da Gateleven.</p>
+    ${ASSINATURA}</div>`;
+  const antes = document.activeElement;
+  const fecha = () => { ov.remove(); document.body.style.overflow = ''; removeEventListener('hashchange', fecha); document.removeEventListener('keydown', tecla); if (antes) antes.focus({preventScroll: true}); };
+  const tecla = e => { if (e.key === 'Escape') fecha(); };
+  const b = ov.querySelector('.sobtop button'); b.onclick = fecha;
+  addEventListener('hashchange', fecha); document.addEventListener('keydown', tecla);
+  document.body.style.overflow = 'hidden'; document.body.appendChild(ov); b.focus();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-sobre]')) abreSobre(); });
+
 function ecraEntrada() {
   const el = document.getElementById('view');
   document.getElementById('back').style.display = 'none';
@@ -1207,6 +1255,7 @@ function ecraEntrada() {
         <span class="eyebrow" style="margin:0">Gateleven</span>
         <span class="mk">FI<i>V</i>E</span>
         <span class="tg">Learning <b>·</b> Performance <b>·</b> Intelligence</span>
+        <span class="g11u" lang="en">Part of the <b>G11 Connected</b> Universe</span>
       </div>
     </div>
     <div class="vidros"><span></span><span></span><span></span></div>
@@ -1448,7 +1497,7 @@ const cartaoKeycards = (nota) => `<div class="kc">
 const cartaoTeaser = () => `<div class="g11tz">
   <div class="g11n"><i></i>G11 Connected</div>
   <p lang="en">This is just the first connection.</p>
-  <small>Pré-visualização de conceito · não representa um lançamento oficial</small>
+  <small style="font-size:13px;color:#B9C1D3">A FIVE já faz parte.</small>
 </div>`;
 
 const app = (go, cor, ic, lab, sub) => !podeVer(go.split('-')[0] === 'tek' ? 'tek' : go) ? '' :
