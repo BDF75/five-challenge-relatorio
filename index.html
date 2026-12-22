@@ -955,7 +955,8 @@ html{overflow-x:clip}
 .tr-l{display:grid;grid-template-columns:70px 1fr 74px;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}.tr-t{position:relative;height:14px;border-radius:6px;background:#e6ebf2}.tr-t i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#5f86b3}.tr-t i.g{background:#3c9268}.tr-t i.f{background:#c9a227}.tr-t u{position:absolute;left:80%;top:-3px;bottom:-3px;width:2px;background:var(--navy)}
 .tr-v{text-align:right;font-variant-numeric:tabular-nums}.tr-v b,.tr-v small{display:block}.tr-v small{font-size:12px;color:#55647a}.tr-n{margin:8px 0 0;font-size:13px;color:#55647a}
 @media (min-width:700px){.tr-i{height:200px}}
-.rs{border-top:1px solid var(--line);padding:9px 0;width:100%;display:block;background:none;border-width:1px 0 0;font:inherit;color:inherit;text-align:left;cursor:pointer}.rs p{margin:0;display:flex;justify-content:space-between;gap:8px;font-size:14px}.rs small{display:block;font-size:13px;color:#55647a}.rs em{display:block;font-style:normal;font-size:13px;color:#8a4b08}.rs-b small{display:block;font-size:13px;font-weight:400;color:#c8d3e3}.rs-b{width:100%;cursor:pointer;font-size:17px;padding:11px 16px;min-height:60px;margin:14px 0 0;border:0;border-radius:20px;background:var(--navy);color:#fff;font-family:inherit;line-height:1.3;font-weight:700}
+.rs{border-top:1px solid var(--line);padding:9px 0;width:100%;display:block;background:none;border-width:1px 0 0;font:inherit;color:inherit;text-align:left;cursor:pointer}.rs p{margin:0;display:flex;justify-content:space-between;gap:8px;font-size:14px}.rs i,.tr-top i{flex:none;font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:#fbf0cf;color:#6b4e08}.rs i.g,.tr-top i.g{background:#dcefe4;color:#1f5f3f}.tr-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}.tr-s{margin:0 0 2px;font-size:14px;font-weight:600}
+.rs small{display:block;font-size:13px;color:#55647a}.rs em{display:block;font-style:normal;font-size:13px;color:#8a4b08}.rs-b small{display:block;font-size:13px;font-weight:400;color:#c8d3e3}.rs-b{width:100%;cursor:pointer;font-size:17px;padding:11px 16px;min-height:60px;margin:14px 0 0;border:0;border-radius:20px;background:var(--navy);color:#fff;font-family:inherit;line-height:1.3;font-weight:700}
 </style>
 </head>
 <body>
@@ -1648,25 +1649,36 @@ function unFicha(cod) {
    Conta o mês mais recente que lá estiver. Enquanto não houver nenhum, o ponto de partida é a 1.ª edição, e o cartão di-lo.
    Referências: %CTZ 100, TekScore 80, UPT e TM a média das equipas do conceito (só com 3 equipas ou mais). */
 let IND, TR_VOLTA = false;
+/* Textos do Game Plan: mudam-se só aqui. */
+const PLANO = {
+  nome: 'Game Plan',
+  convite: 'Quem está ready? Quem precisa de treino?',
+  cartao: 'O próximo treino da tua equipa',
+  botao: 'Começar',
+  perguntas: 'Perguntas rápidas',
+  pronta: 'Ready',
+  treinar: 'Em treino',
+  semDados: 'Sem dados'
+};
 const TR_K = ['ctz', 'tek', 'upt', 'tm'];
 const TR_CASAS = {ctz: 0, tek: 0, upt: 2, tm: 0};
 const trVal = (k, v) => nf(v, TR_CASAS[k]) + (k === 'tm' ? ' €' : k === 'upt' ? '' : '%');
 const TR_BASE = {
-  upt: {h: 'Mais um artigo por venda.', t: 'FIVE · etapa Trade', s: 'Slides 40 a 43: complementos e total look', go: 'ver-five/40', b: 'Abrir a etapa Trade', q: 'five-4', img: 'five', p: 'Que complemento sugeres mais vezes, e a quem?'},
-  tm: {h: 'Mais valor em cada venda.', t: 'FIVE · etapas Show e Trade', s: 'Slides 36 a 43: do benefício à versão superior', go: 'ver-five/36', b: 'Abrir a etapa Show', q: 'five-4', img: 'five', p: 'Que benefício explica melhor a diferença de preço?'},
-  ctz: {h: 'Voltar à base do atendimento.', t: 'FIVE · Welcome e Engage & Discover', s: 'Slides 30 a 35: acolher e descobrir', go: 'ver-five/30', b: 'Abrir a etapa Welcome', q: 'five-4', img: 'five', p: 'O que muda na loja nos dias em que corre melhor?', a: 'O %CTZ também depende da afluência e do objetivo do mês. Fala com a equipa antes de concluir que é falta de treino.'}
+  upt: {h: 'Mais um artigo por venda.', t: 'FIVE · etapa Trade', s: 'Slides 40 a 43: complementos e total look', go: 'ver-five/40', q: 'five-4', img: 'five', p: 'Que complemento sugeres mais vezes, e a quem?'},
+  tm: {h: 'Mais valor em cada venda.', t: 'FIVE · etapas Show e Trade', s: 'Slides 36 a 43: do benefício à versão superior', go: 'ver-five/36', q: 'five-4', img: 'five', p: 'Que benefício explica melhor a diferença de preço?'},
+  ctz: {h: 'Voltar à base do atendimento.', t: 'FIVE · Welcome e Engage & Discover', s: 'Slides 30 a 35: acolher e descobrir', go: 'ver-five/30', q: 'five-4', img: 'five', p: 'O que muda na loja nos dias em que corre melhor?', a: 'O %CTZ também depende da afluência e do objetivo do mês. Fala com a equipa antes de concluir que é falta de treino.'}
 };
 const TR_TEMA = {
-  'Inteligência Comercial': {t: 'Álbum 05 · FIVE Intelligence', s: 'Slides 33 a 35: FIVE em 5 minutos', go: 'ver-a5/33', b: 'Abrir FIVE Intelligence', q: 'a5-4', img: 'a5', p: 'Que pergunta nos ajuda a perceber melhor o cliente?'},
-  'Experiência & Humano': {t: 'Álbum 05 · Human Intelligence', s: 'Slides 3 a 9: presença, escuta e atitude', go: 'ver-a5/3', b: 'Abrir Human Intelligence', q: 'a5-0', img: 'a5', p: 'Em que momento do atendimento é mais fácil perder a atenção?'},
-  'Operação & Compliance': {t: 'POS Alidata · Faturação e pagamentos', s: 'Slides 5 a 15: NIF, numerário e Tax Free', go: 'ver-alidata/5', b: 'Abrir o módulo 02', q: 'alidata-1', img: 'alidata', p: 'Em que passo da caixa surgem mais dúvidas?'}
+  'Inteligência Comercial': {t: 'Álbum 05 · FIVE Intelligence', s: 'Slides 33 a 35: FIVE em 5 minutos', go: 'ver-a5/33', q: 'a5-4', img: 'a5', p: 'Que pergunta nos ajuda a perceber melhor o cliente?'},
+  'Experiência & Humano': {t: 'Álbum 05 · Human Intelligence', s: 'Slides 3 a 9: presença, escuta e atitude', go: 'ver-a5/3', q: 'a5-0', img: 'a5', p: 'Em que momento do atendimento é mais fácil perder a atenção?'},
+  'Operação & Compliance': {t: 'POS Alidata · Faturação e pagamentos', s: 'Slides 5 a 15: NIF, numerário e Tax Free', go: 'ver-alidata/5', q: 'alidata-1', img: 'alidata', p: 'Em que passo da caixa surgem mais dúvidas?'}
 };
-const TR_PS = {t: 'Paul & Shark · Brand Ambassador', s: 'Slides 3 a 12: a marca e a sua história', go: 'ver-ps/3', b: 'Abrir o módulo 01', q: 'ps-0', img: 'ps', p: 'Que história da marca contas com mais facilidade?'};
+const TR_PS = {t: 'Paul & Shark · Brand Ambassador', s: 'Slides 3 a 12: a marca e a sua história', go: 'ver-ps/3', q: 'ps-0', img: 'ps', p: 'Que história da marca contas com mais facilidade?'};
 const TR_PRODUTO = {
-  'T&B': {t: 'Álbum 05 · Piquadro Ambassador', s: 'Slides 22 a 32: marca, mobilidade e benefício', go: 'ver-a5/22', b: 'Abrir Piquadro', q: 'a5-3', img: 'a5', p: 'Que marca temos mais dificuldade em explicar?'},
-  SAH: {t: 'Álbum 05 · Sports at Heart', s: 'Slides 36 a 42: nova época e Portugal 2026', go: 'ver-a5/36', b: 'Abrir Sports at Heart', q: 'a5-5', img: 'a5', p: 'Que história de clube abre melhor a conversa?', a: 'Confirma os plantéis antes de os usar: podem ter mudado.'},
+  'T&B': {t: 'Álbum 05 · Piquadro Ambassador', s: 'Slides 22 a 32: marca, mobilidade e benefício', go: 'ver-a5/22', q: 'a5-3', img: 'a5', p: 'Que marca temos mais dificuldade em explicar?'},
+  SAH: {t: 'Álbum 05 · Sports at Heart', s: 'Slides 36 a 42: nova época e Portugal 2026', go: 'ver-a5/36', q: 'a5-5', img: 'a5', p: 'Que história de clube abre melhor a conversa?', a: 'Confirma os plantéis antes de os usar: podem ter mudado.'},
   FAG: TR_PS, 'P&S': TR_PS,
-  ALL: {t: 'Álbum 05 · todas as marcas', s: 'Escolhe a marca que a equipa menos domina', go: 'academia', b: 'Abrir o Álbum 05', q: null, img: 'a5', p: 'Que marca temos mais dificuldade em explicar?'}
+  ALL: {t: 'Álbum 05 · todas as marcas', s: 'Escolhe a marca que a equipa menos domina', go: 'academia', q: null, img: 'a5', p: 'Que marca temos mais dificuldade em explicar?'}
 };
 async function abreIndicadores() {
   IND = undefined;
@@ -1708,33 +1720,34 @@ function trTreino(x) {
 }
 function trCartao(id) {
   const cx = h => `<div class="un-card tr" id="trCx">${h}</div>`;
-  if (IND === undefined) return cx('<span class="tr-k">Sugestão do mês</span><p class="tr-p">A abrir…</p>');
-  if (IND === null) return cx('<span class="tr-k">Sugestão do mês</span><p class="tr-p">Não foi possível abrir os indicadores. Verifica a ligação e volta a entrar.</p>');
+  const topo = e => `<p class="tr-k tr-top"><span>${PLANO.nome}</span><i class="${e === PLANO.pronta ? 'g' : ''}">${e}</i></p>`;
+  if (IND === undefined) return cx('<span class="tr-k">' + PLANO.nome + '</span><p class="tr-p">A abrir…</p>');
+  if (IND === null) return cx('<span class="tr-k">' + PLANO.nome + '</span><p class="tr-p">Não foi possível abrir os indicadores. Verifica a ligação e volta a entrar.</p>');
   const x = trLeitura(id);
-  if (x.estado === 'sem') return cx('<span class="tr-k">Sem sugestão</span><h3>Faltam dados desta equipa.</h3><p class="tr-p">A sugestão aparece quando entrarem os números.</p>');
-  const rot = x.mes ? 'Sugestão do mês' : 'Ponto de partida', dt = `<p class="tr-f">${x.mes ? 'Números de ' + trMesTxt(x.mes) : '1.ª edição, julho a setembro de 2026'}</p>`;
+  if (x.estado === 'sem') return cx(topo(PLANO.semDados) + '<h3>Faltam dados desta equipa.</h3><p class="tr-p">A sugestão aparece quando entrarem os números.</p>');
+  const dt = `<p class="tr-f">${x.mes ? 'Números de ' + trMesTxt(x.mes) : 'Ponto de partida: 1.ª edição, julho a setembro de 2026'}</p>`;
   const falta = x.falta.length ? `<p class="tr-n">Sem dados ou sem termo de comparação: ${x.falta.map(k => UNN[k]).join(', ')}.</p>` : '';
   const barras = `<details class="tr-d"><summary>Face à referência</summary>${x.L.map(o => `<div class="tr-l"><b>${UNN[o.k]}</b><span class="tr-t"><i class="${o.ok ? 'g' : o === x.pior ? 'f' : ''}" style="width:${Math.min(100, o.r * 80).toFixed(1)}%"></i><u></u></span><span class="tr-v"><b>${trVal(o.k, o.v)}</b><small>ref. ${trVal(o.k, o.ref)}</small></span></div>`).join('')}<p class="tr-n">A sugestão vai para o indicador mais longe da referência. No UPT e no TM, a referência é a média das equipas do mesmo conceito.${x.L.some(o => o.k === 'ctz') ? ' No %CTZ, 100% é o primeiro objetivo de cada pessoa.' : ''}</p>${falta}</details>`;
-  if (x.estado === 'linha') return cx(`<span class="tr-k">${rot}</span>${dt}<h3>${x.falta.length ? 'O que já se mede está em linha.' : 'Está tudo em linha.'}</h3><p class="tr-p">Não há treino sugerido. Partilhem o que está a funcionar.</p>${barras}`);
+  if (x.estado === 'linha') return cx(`${topo(PLANO.pronta)}${dt}<h3>${x.falta.length ? 'O que já se mede está em linha.' : 'Está tudo em linha.'}</h3><p class="tr-p">Partilhem o que está a funcionar.</p>${barras}`);
   const t = trTreino(x), o = x.pior;
-  if (!t) return cx(`<span class="tr-k">${rot} · ${UNN[o.k]}</span>${dt}<h3>Falta saber que tema rever.</h3>${barras}`);
+  if (!t) return cx(`${topo(PLANO.treinar)}${dt}<h3>Falta saber que tema rever.</h3>${barras}`);
   const porque = o.k === 'upt' ? `Cada venda ${x.mes ? 'leva' : 'levou'} ${trVal('upt', o.v)} artigos. A média do conceito é ${trVal('upt', o.ref)}.`
     : o.k === 'tm' ? `O talão médio ${x.mes ? 'está' : 'ficou'} nos ${trVal('tm', o.v)}. A média do conceito é ${trVal('tm', o.ref)}.`
     : o.k === 'ctz' ? `Em média, cada pessoa ${x.mes ? 'está' : 'ficou'} a ${trVal('ctz', o.v)} do seu objetivo.`
     : `O TekScore ${x.mes ? 'está' : 'ficou'} nos ${trVal('tek', o.v)}. A referência é 80%. ${t.deEd1 ? 'Este foi o tema com menos respostas certas nos testes da 1.ª edição.' : 'Este é o tema com menos respostas certas.'}`;
   const capa = {five: 'capa2.webp'}[t.img] || 'capa.webp';
-  return cx(`<img class="tr-i" src="${CURSOS[t.img].dir}${capa}" alt=""><span class="tr-k">${rot} · ${UNN[o.k]}</span>${dt}<h3>${esc(t.h)}</h3><p class="tr-p">${porque}</p>
+  return cx(`<img class="tr-i" src="${CURSOS[t.img].dir}${capa}" alt="">${topo(PLANO.treinar)}${dt}<p class="tr-s">${PLANO.cartao} · ${UNN[o.k]}</p><h3>${esc(t.h)}</h3><p class="tr-p">${porque}</p>
     <div class="tr-c"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></div>
-    <button type="button" class="tr-go" data-tr="${t.go}">${esc(t.b)}</button>${t.q ? `<button type="button" class="tr-go tr-go2" data-tr="quiz/${t.q}">Fazer o treino</button>` : ''}
+    <button type="button" class="tr-go" data-tr="${t.go}">${PLANO.botao}</button>${t.q ? `<button type="button" class="tr-go tr-go2" data-tr="quiz/${t.q}">${PLANO.perguntas}</button>` : ''}
     ${t.a ? `<p class="tr-a">${esc(t.a)}</p>` : ''}<p class="tr-q"><b>Pergunta para a equipa</b>${esc(t.p)}</p>${barras}`);
 }
 function trLigar() {
   document.querySelectorAll('#trCx [data-tr]').forEach(b => b.onclick = () => { TR_VOLTA = true; ir(b.dataset.tr); });
 }
-/* «Onde crescer»: todas as equipas num só ecrã, com avisos. Só para o Administrador. */
+/* Game Plan: todas as equipas num só ecrã, com avisos. Só para o Administrador. */
 const ocLinha = e => {
   const x = trLeitura(e.id), G = porEquipa(e.id), av = [];
-  if (x.estado === 'sem') return {id: e.id, ind: 'sem dados', dist: '', t: '', av: ['Sem números para esta equipa']};
+  if (x.estado === 'sem') return {id: e.id, est: PLANO.semDados, ind: '', dist: '', t: '', av: ['Sem números para esta equipa']};
   const L = x.L.slice().sort((a, b) => a.r - b.r), d = o => { const n = Math.round((o.r - 1) * 1000) / 10; return n ? nf(Math.abs(n), 1) + '% ' + (n < 0 ? 'abaixo' : 'acima') : 'na referência'; };
   const o = x.pior, t = o && trTreino(x);
   const sem = ['ctz', 'tek', 'upt', 'tm'].filter(k => !x.L.some(q => q.k === k)), poucas = D.equipas.filter(q => q.conceito === e.conceito).length < 3;
@@ -1748,15 +1761,15 @@ const ocLinha = e => {
     if (c.some(v => v > 2)) av.push('%CTZ acima de 200% numa pessoa: pode puxar a média');
     const s = G.filter(p => p.tek == null).length; if (s && s < G.length) av.push('TekScore em falta em ' + s + ' de ' + G.length);
   }
-  return {id: e.id, ind: o ? UNN[o.k] : 'em linha', dist: o ? d(o) : '', t: t ? t.t : o ? '' : 'Sem treino sugerido · mais baixo: ' + UNN[L[0].k] + ', ' + d(L[0]), av, mes: x.mes};
+  return {id: e.id, est: o ? PLANO.treinar : PLANO.pronta, ind: o ? UNN[o.k] : '', dist: o ? d(o) : '', t: t ? t.t : o ? '' : 'Mais baixo: ' + UNN[L[0].k] + ', ' + d(L[0]), av, mes: x.mes};
 };
-VIEWS.crescer = () => {
+VIEWS.gameplan = () => {
   if (!PERFIL || PERFIL.id !== 'admin') { setTimeout(() => ir('painel'), 0); return ''; }
-  if (!IND) { if (IND === undefined) setTimeout(() => { if (location.hash === '#crescer') render(); }, 400); return '<p class="lede">' + (IND === null ? 'Não foi possível abrir os indicadores.' : 'A abrir…') + '</p>'; }
+  if (!IND) { if (IND === undefined) setTimeout(() => { if (location.hash === '#gameplan') render(); }, 400); return '<p class="lede">' + (IND === null ? 'Não foi possível abrir os indicadores.' : 'A abrir…') + '</p>'; }
   const R = D.equipas.map(ocLinha);
   window.__depois = () => document.querySelectorAll('.rs').forEach(b => b.onclick = () => { UN.eq = b.dataset.eq; ir('unidade'); });
-  return '<div class="sec un" style="margin-top:14px"><div class="un-card"><h2 style="margin:0 0 4px;font-size:21px">Onde crescer</h2><p class="tr-p" style="margin-bottom:10px">' + (R.some(r => r.mes) ? 'Mês mais recente de cada equipa.' : '1.ª edição, julho a setembro.') + ' ' + R.filter(r => r.av.length).length + ' com aviso.</p>' +
-    R.map(r => '<button type="button" class="rs" data-eq="' + esc(r.id) + '"><p><b>' + esc(r.id) + '</b><b>' + r.ind + '</b></p><small>' + [r.dist, esc(r.t)].filter(Boolean).join(' · ') + '</small>' + r.av.map(a => '<em>Atenção: ' + a + '</em>').join('') + '</button>').join('') + '</div></div>';
+  return '<div class="sec un" style="margin-top:14px"><div class="un-card"><h2 style="margin:0 0 4px;font-size:21px">' + PLANO.nome + '</h2><p class="tr-p" style="margin-bottom:10px">' + (R.some(r => r.mes) ? 'Mês mais recente de cada equipa.' : '1.ª edição, julho a setembro.') + ' ' + R.filter(r => r.av.length).length + ' com aviso.</p>' +
+    R.map(r => '<button type="button" class="rs" data-eq="' + esc(r.id) + '"><p><b>' + esc(r.id) + '</b><i class="' + (r.est === PLANO.pronta ? 'g' : '') + '">' + r.est + '</i></p><small>' + [r.ind + (r.dist ? ' ' + r.dist : ''), esc(r.t)].filter(Boolean).join(' · ') + '</small>' + r.av.map(a => '<em>Atenção: ' + a + '</em>').join('') + '</button>').join('') + '</div></div>';
 };
 const trVoltar = () => TR_VOLTA ? '<button class="chip pri" data-go="unidade">‹ Voltar à equipa</button>' : '';
 function unEquipaCorpo() {
@@ -1978,7 +1991,7 @@ function miniPainel(onde) {
 }
 
 /* ===================== PAINEL DE CONTROLO ===================== */
-VIEWS.painel = () => `${PERFIL && PERFIL.id === 'admin' ? '<button type="button" class="rs-b" data-go="crescer">Onde crescer<small>O treino certo para cada equipa</small></button>' : ''}
+VIEWS.painel = () => `${PERFIL && PERFIL.id === 'admin' ? `<button type="button" class="rs-b" data-go="gameplan">${PLANO.nome}<small>${PLANO.convite}</small></button>` : ''}
 <div class="hero">
   <div class="lock">
     <span class="eyebrow" style="margin:0">Gateleven</span>
