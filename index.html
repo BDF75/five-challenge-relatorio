@@ -621,6 +621,8 @@ body:has(#leitor) #fvWidget,body:has(#leitor) #fvPainel{display:none!important}
 .pghero.c-dl{background:radial-gradient(120% 140% at 85% 0%,#6E2A38 0%,#2A1620 52%,#0B0A10 100%)}
 .pghero.c-al{background:radial-gradient(120% 140% at 85% 0%,#1F6A70 0%,#0F2E3A 55%,#0A1823 100%)}
 .pghero.c-rw{background:radial-gradient(120% 140% at 85% 0%,#4A525E 0%,#1C222B 55%,#0D1014 100%)}
+.pghero.c-sel{background:radial-gradient(120% 140% at 85% 0%,#6A3A22 0%,#1B2430 52%,#091824 100%)}
+.fteste{display:block;width:100%;height:max(560px,calc(100dvh - 250px));border:0;border-radius:12px;background:#fff;margin:12px 0}
 .pghero.c-q{background:radial-gradient(120% 140% at 85% 0%,#0E7C7B 0%,#12304F 55%,#0A142B 100%)}
 .temas{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tema{--ac:#2F6BFF;position:relative;background:#fff;border:1px solid rgba(22,35,58,.10);border-top:5px solid var(--ac);border-radius:16px;padding:16px;box-shadow:0 2px 6px rgba(22,35,58,.06),0 10px 24px rgba(22,35,58,.08)}
@@ -1172,7 +1174,36 @@ async function abreCursos(jwk) {
     Object.assign(KEYCARDS, s.kc);
     KC_SP = s.ligacoes.KC_SP; KC_DRIVE = s.ligacoes.KC_DRIVE;
     Object.keys(s.cursos).forEach(id => Object.assign(CURSOS[id], s.cursos[id]));
+    await Promise.race([Promise.all(CURSOS_SELADOS.map(abreSelado)), new Promise(r => setTimeout(r, 5000))]);
   } catch (e) { console.error('Cursos cifrados: não abriram.', e); }
+}
+/* Cursos selados: nem o nome fica à vista neste ficheiro. Está tudo em learning-hub/<id>/curso.bin (página, temas, treino, ligações);
+   a capa e o fundo também são .bin. Se um não abrir, o resto da app continua a funcionar. */
+const CURSOS_SELADOS = ['cf'];
+async function abreSelado(id) {
+  const dir = 'learning-hub/' + id + '/';
+  try {
+    const [s, capa, fundo] = await Promise.all([slideAberto(dir + 'curso.bin', 'application/json').then(b => fetch(b)).then(r => r.json()), slideAberto(dir + 'capa.bin'), slideAberto(dir + 'fundo.bin')]);
+    CURSOS[id] = s.curso; CURTO[id] = s.curto; Object.assign(QUIZZES, s.quizzes); PLAY_MINI[id] = s.mini;
+    if (!PLAY_CAT.some(c => c.id === id)) PLAY_CAT.splice(3, 0, { id, go: id, estado: 'ativo', capa: () => capa, ...s.play });
+    const g = s.pagina;
+    VIEWS[id] = () => `
+<div class="pghero c-sel img" style="--bg:url(${fundo})"><p class="eyebrow">${esc(g.sobre)}</p><h1>${esc(g.titulo)}</h1>
+<p class="lede">${esc(g.texto)}</p></div>
+<div class="panel"><div class="ctrls"><button class="chip pri" data-go="${s.curso.vista}/1">Começar</button>${retomar(id)}
+  ${g.botoes.map(b => `<button class="chip" data-go="${b[1]}">${esc(b[0])}</button>`).join('')}
+  <button class="chip ouro" data-go="${id}-teste">${esc(g.teste[0])}</button></div>
+  <p class="mn" style="margin-top:10px">${esc(g.nota)}</p></div>
+<div class="sec"><div class="sec-h"><h2>Módulos</h2><span class="hint">${esc(g.dica)}</span></div>${temasHtml(id)}</div>`;
+    VIEWS[s.curso.vista] = leitor(id);
+    VIEWS[id + '-teste'] = () => `
+<p class="eyebrow">${esc(s.curso.antetitulo)}</p>
+<div class="ctrls" style="margin-bottom:10px"><button class="chip" data-go="${id}">Índice do curso</button></div>
+<div class="panel"><h2>${esc(g.teste[0])}</h2><p>${esc(g.teste[2])}</p>
+  <iframe class="fteste" src="${g.teste[1]}?embedded=true" title="${esc(g.teste[0])}"></iframe>
+  <p class="mn">O teste não aparece? <a href="${g.teste[1]}" target="_blank" rel="noopener">Abrir numa página nova</a></p></div>`;
+    if (PERFIL && /^#(hub|play|painel)?$/.test(location.hash)) render();
+  } catch (e) { console.error('Curso selado: não abriu.', id, e); }
 }
 function slideAberto(u, tipo = 'image/webp') {
   if (!slidesAbertos.has(u)) {
@@ -1341,7 +1372,7 @@ function barraInferior(v) {
   if (!nav) { nav = document.createElement('nav'); nav.id = 'tabbar'; nav.setAttribute('aria-label', 'Navegação'); document.body.appendChild(nav); }
   document.body.classList.toggle('logado', !!PERFIL);
   if (!PERFIL) { nav.innerHTML = ''; return; }
-  const itens = [['painel', 'Home', 'home', ['painel', 'mirror']], ['hub', 'Learning', 'hub', ['hub', 'play', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'ver-dl', 'dialogue', 'alidata', 'rimowa', 'ver-alidata', 'ver-rimowa', 'quiz', 'edicao2']]];
+  const itens = [['painel', 'Home', 'home', ['painel', 'mirror']], ['hub', 'Learning', 'hub', ['hub', 'play', 'five', 'paul-shark', 'academia', 'ver-five', 'ver-ps', 'ver-a5', 'ver-dl', 'dialogue', 'alidata', 'rimowa', 'ver-alidata', 'ver-rimowa', 'quiz', 'edicao2', ...CURSOS_SELADOS.flatMap(i => [i, 'ver-' + i, i + '-teste'])]]];
   if (podeVer('salesscore')) itens.push(['salesscore', 'SalesScore', 'ss', ['salesscore']]);
   if (podeVer('unidade')) itens.push(['unidade', 'Performance', 'un', ['unidade']]);
   if (podeVer('analytical')) itens.push(['analytical', 'Analytical', 'an', ['analytical', 'simulador']]);
@@ -1437,7 +1468,7 @@ function arranca() {
     (FIN ? 'Inclui o mapa de pagamentos. Não partilhar.'
          : (ABS ? 'Inclui vendas em euros. Não partilhar fora da gestão.'
                 : 'Sem valores de vendas: os desvios aparecem só em percentagem.')) + '</b></p>';
-  if (location.hash && location.hash !== '#painel' && !/^#(hub|five|paul-shark|academia|dialogue|ver-five|ver-ps|ver-a5|ver-dl|alidata|rimowa|ver-alidata|ver-rimowa|quiz|mirror)(\/|$)/.test(location.hash)) location.hash = '#painel';
+  if (location.hash && location.hash !== '#painel' && !/^#(hub|five|paul-shark|academia|dialogue|ver-five|ver-ps|ver-a5|ver-dl|alidata|rimowa|ver-alidata|ver-rimowa|cf|ver-cf|cf-teste|quiz|mirror)(\/|$)/.test(location.hash)) location.hash = '#painel';
   render();
 }
 </script>
@@ -3952,7 +3983,7 @@ function temasHtml(id) {
       <div class="barra"><i style="width:${Math.round(n / total * 100)}%"></i></div><small>${n} de ${total} slides vistos</small>
       <div class="ctrls"><button class="chip pri" data-go="${c.vista}/${t[1]}">Estudar</button>
       ${QUIZZES[id + '-' + i] ? `<button class="chip ouro" data-go="quiz/${id}-${i}">Treinar${melhorQuiz(id + '-' + i)}</button>` : ''}
-      ${t[4] ? `<a class="chip" href="${t[4]}" target="_blank" rel="noopener">Fazer teste · ${t[5]}</a>` : ''}</div></div>`;
+      ${t[4] ? `<a class="chip" href="${t[4]}"${t[4][0] === '#' ? '' : ' target="_blank" rel="noopener"'}>Fazer teste · ${t[5]}</a>` : ''}</div></div>`;
   }).join('')}</div>`;
 }
 const retomar = id => { const u = ultimo(id), c = CURSOS[id];
@@ -4004,12 +4035,14 @@ function mostraSlide(n) {
   palco.innerHTML = `<img ${fonte(imgCurso(c, n))} alt="Slide ${n} de ${total}">` + c.data.links[n - 1].map(l => {
     const est = `style="left:${l[0]}%;top:${l[1]}%;width:${l[2]}%;height:${l[3]}%"`;
     if (String(l[4]).startsWith('v:')) return `<button type="button" ${est} data-video="${l[4].slice(2)}" aria-label="Ver o vídeo"></button>`;
+    if (String(l[4]).startsWith('#')) return `<button type="button" ${est} data-ir="${l[4].slice(1)}" aria-label="Abrir o treino"></button>`;
     return typeof l[4] === 'string'
       ? `<a ${est} href="${l[4]}" target="_blank" rel="noopener" aria-label="Abrir o teste"></a>`
       : `<button type="button" ${est} data-slide="${l[4] + 1}" aria-label="Ir para o slide ${l[4] + 1}"></button>`;
   }).join('') + (c.data.perguntas.includes(n)
     ? `<button type="button" class="revelar" data-slide="${n + 1}">Pensa na tua resposta · toca para ver</button>` : '');
   palco.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => mostraSlide(+b.dataset.slide));
+  palco.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
   palco.querySelectorAll('[data-video]').forEach(b => b.onclick = () => abreVideo(b.dataset.video));
   document.getElementById('janela').scrollTo(0, 0);
   document.getElementById('lnum').textContent = n + ' / ' + total;
